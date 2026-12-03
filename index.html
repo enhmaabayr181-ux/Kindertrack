@@ -1400,6 +1400,108 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
 #pg-dashboard.teacher-workspace #hmPlan .ks-card,#pg-dashboard.teacher-workspace #hmAttention .ks-card{border-radius:22px!important}
 @media(max-width:359px){.tw-actions,.tw-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.tw-hero{padding:22px 16px}}
 
+
+/* ===== Гарааны үнэлгээний нэгтгэл (ki-) ===== */
+#pg-initsum{padding:14px 14px 32px;background:#fff;}
+.ki-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;margin-bottom:10px}
+.ki-head b{display:block;font-size:19px;color:#1f2937;line-height:1.25}
+.ki-head span{display:block;font-size:11px;color:#64748b;margin-top:3px;line-height:1.45}
+.ki-back{border:1px solid #e5e7eb;background:#fff;color:#374151;border-radius:10px;min-height:38px;padding:0 11px;font:inherit;font-size:12px;font-weight:700;cursor:pointer;white-space:nowrap}
+.ki-actions{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+.ki-btn{border:1px solid #0d9488;background:#0d9488;color:#fff;border-radius:11px;min-height:40px;padding:0 13px;font:inherit;font-size:12.5px;font-weight:700;cursor:pointer}
+.ki-btn--ghost{background:#fff;color:#0f766e}
+.ki-btn:disabled{opacity:.55;cursor:default}
+.ki-filters{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;background:#f8fafc;border:1px solid #e5e7eb;border-radius:14px;padding:10px;margin-bottom:12px}
+.ki-filters label{display:block;font-size:10.5px;font-weight:700;color:#475569;margin-bottom:4px}
+.ki-filters select{width:100%;min-height:40px;border:1px solid #d1d5db;border-radius:10px;background:#fff;color:#1f2937;font:inherit;font-size:12.5px;padding:0 8px}
+.ki-kpis{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin-bottom:10px}
+.ki-kpi{border:1px solid #e5e7eb;border-radius:13px;padding:10px 8px;text-align:center;background:#fff}
+.ki-kpi b{display:block;font-size:21px;color:#0f766e;line-height:1.2}
+.ki-kpi span{display:block;font-size:10.5px;color:#475569;margin-top:3px;line-height:1.35}
+.ki-kpi small{display:block;font-size:9.5px;color:#94a3b8;margin-top:2px}
+.ki-kpi--ok b{color:#047857}.ki-kpi--part b{color:#b45309}.ki-kpi--none b{color:#64748b}
+.ki-info{background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:9px 11px;font-size:11.5px;color:#134e4a;line-height:1.55;margin-bottom:10px}
+.ki-info summary{cursor:pointer;font-weight:700;color:#0f766e}
+.ki-info ul{margin:6px 0 0 18px}
+.ki-note{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:9px 11px;font-size:11.5px;color:#78350f;line-height:1.55;margin-bottom:10px}
+.ki-note b{color:#92400e}
+.ki-sec{border:1px solid #e5e7eb;border-radius:16px;padding:12px;margin:0 0 14px;background:#fff}
+.ki-sec h3{font-size:15px;color:#1f2937;margin:0 0 3px}
+.ki-sec .ki-sub{font-size:11px;color:#64748b;margin-bottom:10px;line-height:1.45}
+.ki-h4{font-size:12.5px;font-weight:800;color:#0f766e;margin:12px 0 7px}
+.ki-bar{margin:0 0 10px}
+.ki-bar__top{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}
+.ki-bar__name{font-size:12.5px;color:#1f2937;font-weight:700;line-height:1.4;min-width:0;overflow-wrap:anywhere}
+.ki-bar__name i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.ki-bar__val{font-size:13px;font-weight:800;color:#1f2937;white-space:nowrap;flex-shrink:0}
+.ki-bar__val--na{font-size:11px;color:#64748b;font-weight:700}
+.ki-bar__track{height:12px;background:#eef2f7;border-radius:999px;overflow:hidden;margin-top:4px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ki-bar__track--na{background:repeating-linear-gradient(45deg,#f1f5f9,#f1f5f9 6px,#e2e8f0 6px,#e2e8f0 12px)}
+.ki-bar__fill{height:100%;border-radius:999px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+.ki-bar__meta{font-size:10.5px;color:#64748b;margin-top:3px;line-height:1.4}
+.ki-crit .ki-bar__name{font-weight:500;font-size:12px}
+.ki-crit .ki-bar__track{height:8px}
+.ki-det{border-top:1px solid #f1f5f9;padding-top:8px;margin-top:8px}
+.ki-det>summary{cursor:pointer;list-style:none;font-size:12.5px;font-weight:800;color:#1f2937;padding:6px 0;display:flex;align-items:center;gap:7px}
+.ki-det>summary::-webkit-details-marker{display:none}
+.ki-det>summary:before{content:'▸';color:#0d9488}
+.ki-det[open]>summary:before{content:'▾'}
+.ki-det>summary i{display:inline-block;width:10px;height:10px;border-radius:3px}
+.ki-det>summary em{font-style:normal;font-weight:600;color:#64748b;font-size:11px;margin-left:auto}
+.ki-tbl-wrap{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid #e5e7eb;border-radius:12px}
+.ki-tbl{width:100%;border-collapse:collapse;font-size:11.5px;min-width:680px}
+.ki-tbl th{white-space:nowrap}.ki-tbl td:first-child{min-width:120px}
+.ki-tbl th,.ki-tbl td{border-bottom:1px solid #eef2f7;padding:7px 8px;text-align:left;vertical-align:top}
+.ki-tbl th{background:#f8fafc;color:#475569;font-weight:700;font-size:10.5px}
+.ki-tbl td.n,.ki-tbl th.n{text-align:right;white-space:nowrap}
+.ki-glink{border:0;background:none;color:#0f766e;font:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0;text-align:left}
+.ki-pill{display:inline-block;border-radius:999px;padding:2px 8px;font-size:10px;font-weight:800;white-space:nowrap}
+.ki-pill--complete{background:#dcfce7;color:#166534}.ki-pill--partial{background:#fef3c7;color:#92400e}.ki-pill--none{background:#f1f5f9;color:#475569}
+.ki-detail-banner{display:flex;justify-content:space-between;align-items:center;gap:10px;background:#f0fdfa;border:1px solid #5eead4;border-radius:13px;padding:10px 12px;margin-bottom:12px}
+.ki-detail-banner b{color:#0f766e;font-size:13.5px}.ki-detail-banner span{display:block;font-size:11px;color:#475569;margin-top:2px}
+.ki-state{text-align:center;padding:34px 16px;color:#64748b;font-size:13px;line-height:1.6;border:1px dashed #cbd5e1;border-radius:16px;background:#f8fafc}
+.ki-state b{display:block;color:#1f2937;font-size:15px;margin-bottom:4px}
+.ki-state--err{border-color:#fecaca;background:#fef2f2;color:#7f1d1d}
+.ki-state .ki-btn{margin-top:12px}
+.ki-entry{display:flex;align-items:center;gap:11px;margin:0 16px 12px;border:1px solid #99f6e4;background:linear-gradient(135deg,#f0fdfa,#fff);border-radius:15px;padding:12px;cursor:pointer;width:calc(100% - 32px);text-align:left;font:inherit}
+.ki-entry__ic{width:40px;height:40px;border-radius:12px;background:#0d9488;color:#fff;display:flex;align-items:center;justify-content:center;font-size:19px;flex-shrink:0}
+.ki-entry b{display:block;font-size:13.5px;color:#0f766e}.ki-entry span{display:block;font-size:10.5px;color:#64748b;margin-top:2px;line-height:1.4}
+@media(max-width:760px){.ki-filters{grid-template-columns:repeat(2,minmax(0,1fr))}.ki-kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.ki-kpis .ki-kpi:last-child{grid-column:1/-1}}
+@media(max-width:380px){.ki-filters{grid-template-columns:1fr}.ki-head b{font-size:17px}}
+.ki-filters--6{grid-template-columns:repeat(3,minmax(0,1fr))}
+.ki-btn--sm{min-height:34px;font-size:11.5px;margin-top:6px}
+.ki-linkbtn{border:0;background:none;color:#0f766e;font:inherit;font-size:inherit;font-weight:800;text-decoration:underline;cursor:pointer;padding:0}
+.ki-empty-mini{font-size:11.5px;color:#475569;background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:8px 10px;margin-bottom:8px;line-height:1.5}
+.ki-tag{display:inline-block;font-size:9.5px;font-weight:700;color:#0f766e;background:#ccfbf1;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:1px}
+.ki-weak{background:#fff7ed;border:1px solid #fed7aa;border-radius:13px;padding:9px 10px;margin:10px 0}
+.ki-weak .ki-h4{color:#9a3412}
+.ki-weak__row{border-top:1px solid #fde2c7;padding:6px 0}
+.ki-weak__row>summary{list-style:none;display:flex;gap:9px;align-items:flex-start;cursor:pointer}
+.ki-weak__row>summary::-webkit-details-marker{display:none}
+.ki-weak__pct{flex-shrink:0;min-width:54px;text-align:center;font-size:12px;font-weight:800;color:#9a3412;background:#ffedd5;border-radius:8px;padding:3px 5px}
+.ki-weak__txt{font-size:12px;color:#1f2937;line-height:1.45;min-width:0;overflow-wrap:anywhere}
+.ki-weak__txt small{display:block;font-size:10px;color:#9a3412;margin-top:2px}
+.ki-weak__kids{font-size:11px;color:#475569;margin:5px 0 0 63px;line-height:1.5}
+.ki-tbl--cmp{min-width:420px}
+.ki-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
+.ki-diff{font-weight:800}.ki-diff.up{color:#047857}.ki-diff.down{color:#b91c1c}
+.ki-good{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:12px;padding:9px 11px;font-size:12px;margin-bottom:12px}
+.ki-remind{background:#f8fafc;border:1px solid #cbd5e1;border-radius:13px;padding:10px;margin-bottom:12px}
+.ki-remind label{display:block;font-size:12px;color:#334155;margin-bottom:6px}
+.ki-remind textarea{width:100%;border:1px solid #cbd5e1;border-radius:10px;padding:9px;font:inherit;font-size:12.5px;line-height:1.5;resize:vertical;background:#fff}
+.ki-map__tabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 8px}
+.ki-map__tabs button{border:1px solid #d1d5db;background:#fff;color:#374151;border-radius:999px;min-height:36px;padding:0 14px;font:inherit;font-size:12px;font-weight:700;cursor:pointer}
+.ki-map__tabs button.on{background:#0d9488;border-color:#0d9488;color:#fff}
+.ki-map__scope{font-size:12.5px;font-weight:800;color:#0f766e;margin:14px 0 6px}
+.ki-map__scope small{font-weight:600;color:#94a3b8;font-size:10px}
+.ki-map__row{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:10px;align-items:start;border-bottom:1px solid #f1f5f9;padding:8px 0}
+.ki-map__txt{font-size:12px;color:#1f2937;line-height:1.45;overflow-wrap:anywhere}
+.ki-map__hint{font-size:10.5px;color:#64748b;margin-top:3px}
+.ki-map__row select{width:100%;min-height:40px;border:1px solid #d1d5db;border-radius:10px;background:#fff;font:inherit;font-size:12px;padding:0 6px}
+.ki-map__bar{position:sticky;bottom:calc(76px + env(safe-area-inset-bottom,0px));display:flex;gap:8px;background:#fff;padding:10px 0;border-top:1px solid #e5e7eb;margin-top:8px;z-index:2}
+@media(max-width:760px){.ki-filters--6{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.ki-map__row{grid-template-columns:1fr}.ki-weak__kids{margin-left:0}}
+@media(max-width:380px){.ki-filters--6{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -1685,6 +1787,7 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
       <div id="reportsAnalytics"></div>
       <div class="report-card" onclick="openSelectedReport('report')"><div class="report-icon report-icon--report"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2"/><rect x="9" y="3" width="6" height="4" rx="1"/><path d="m9 14 2 2 4-4"/></svg></div><div class="report-info"><div class="report-name">Үр дүнгийн үнэлгээ</div><div class="report-meta">Хүүхдийн бүрэн тайлан · PDF хэвлэх</div></div><svg class="report-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
       <div class="report-card" onclick="openSelectedReport('gallery')"><div class="report-icon report-icon--gallery"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.5-3.5L11 18"/></svg></div><div class="report-info"><div class="report-name">Фото портфолио</div><div class="report-meta">Хүүхдийн бүх зураг нэг дор</div></div><svg class="report-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+      <button type="button" class="ki-entry" style="margin:0 0 10px;width:100%" onclick="kiOpen()"><span class="ki-entry__ic">📊</span><span><b>Гарааны үнэлгээний нэгтгэл</b><span>Бүлгийн бөглөлт, ангилал, шалгуур тус бүрийн үр дүн · хэвлэх, Excel татах</span></span></button>
       <div class="report-card" onclick="renderA79Dashboard()"><div class="report-icon report-icon--a79"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg></div><div class="report-info"><div class="report-name">А/79 ангийн нэгдсэн дүн</div><div class="report-meta">Хүүхэд бүрийн дүн + ангийн дундаж</div></div><svg class="report-chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
       <div id="a79Dashboard" style="margin-top:8px;"></div>
       <div class="rp-banner"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="12" y1="16" x2="12" y2="12"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg><span>Үр дүнгийн үнэлгээ болон Фото портфолио харахын тулд эхлээд доороос хүүхдээ сонгоно уу.</span></div>
@@ -1751,6 +1854,10 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
         <button onclick="loadMethodologistDashboard(true);setTimeout(renderMdReportsPage,120)">↻</button>
       </div>
       <div id="mdReportsPage"></div>
+    </div>
+
+    <div class="page" id="pg-initsum">
+      <div id="kiPage"></div>
     </div>
 
     <div class="page" id="pg-teacherdocs">
@@ -3192,7 +3299,7 @@ function mdMetrics(d){
 }
 async function loadMethodologistDashboard(force){
   if(!mdIsMethodologist()){toast('Энэ хэсэг арга зүйчийн эрхтэй хэрэглэгчид зориулагдсан');goPage('dashboard');return;}
-  if(MD.loading)return;MD.loading=true;
+  if(MD.loading)return;MD.loading=true;MD.error=null;
   $('mdStatus').innerHTML='<div class="md-empty">Мэдээлэл шинэчилж байна…</div>';
   try{
     var ownerPreview=(typeof ktIsOwner==='function'&&ktIsOwner()&&typeof ktOwnerAs==='function'&&ktOwnerAs('methodologist'));
@@ -3258,8 +3365,10 @@ async function loadMethodologistDashboard(force){
     }
 
     renderMethodologistDashboard();
+    MD.loadedAt=Date.now();
     if(ownerPreview&&$('mdHeroSub'))$('mdHeroSub').textContent='Админ preview · Багшийн ажиглалт, үнэлгээ, төлөвлөлт, тайланг арга зүйчийн харагдацаар шалгана.';
   }catch(e){
+    MD.error=e.message||String(e);
     $('mdStatus').innerHTML='<div class="md-alert">Мэдээлэл уншихад алдаа гарлаа: '+ktEsc(e.message||String(e))+'</div>';
     console.error(e);
   }
@@ -3526,7 +3635,7 @@ async function openTeacherAdvice(){
 var ktUid=null;            // нэвтэрсэн хэрэглэгчийн id
 var ktReady=false;         // эхний pull дуустал push хийхгүй
 var ktPushTimer=null;
-var KT_DATA_FIELDS=['children','ratings','notes','dailyLogs','devCriteria','devCriteriaDates','initialAssess','initialA79','finalA79','parentFeedback','parentMessages','parentMeetings','interviews','docs','reportNotes','monthlyConclusions','songs','homework','dailyObs','gallery','attendance','tlHighlights','tlManual','plans','staff','obs2','childExtra','assistantWork','teacherDocs'];
+var KT_DATA_FIELDS=['children','ratings','notes','dailyLogs','devCriteria','devCriteriaDates','initialAssess','initialA79','finalA79','parentFeedback','parentMessages','parentMeetings','interviews','docs','reportNotes','monthlyConclusions','songs','homework','dailyObs','gallery','attendance','tlHighlights','tlManual','plans','staff','obs2','childExtra','assistantWork','teacherDocs','a79DomainMap'];
 
 function ktExtractData(){
   var o={};KT_DATA_FIELDS.forEach(function(k){o[k]=DB[k];});return o;
@@ -5146,6 +5255,7 @@ function renderMdReportsPage(){
   }).join('');
   var n=arr.length||1;
   root.innerHTML='<div class="md-report-hero"><div><span>Багш</span><b>'+arr.length+'</b></div><div><span>Хүүхэд</span><b>'+totKids+'</b></div><div><span>Энэ сарын ажиглалт</span><b>'+totObs+'</b></div><div><span>Гарааны үнэлгээ</span><b>'+Math.round(avgIni/n)+'%</b></div></div>'+
+    '<button type="button" class="ki-entry" onclick="kiOpen()"><span class="ki-entry__ic">📊</span><span><b>Гарааны үнэлгээний нэгтгэл</b><span>Бүлэг, нас, ангиллаар нэгтгэсэн график · хэвлэх / PDF · Excel (.xlsx)</span></span></button>'+
     '<button class="md-combined-print" onclick="mdPrintCombinedReport()">🖨️ Нийт багшийн нэгтгэсэн тайлан хэвлэх</button>'+
     (cards||'<div class="md-empty">Тайлан харах багш байхгүй.</div>');
 }
@@ -5818,12 +5928,14 @@ function goPage(p){
     if(p==='methodologist')nb=$('nv-dashboard');
     else if(p==='mdteachers')nb=$('nv-children');
     else if(p==='mdcontrol')nb=$('nv-methodologist');
-    else if(p==='mdreports')nb=$('nv-reports');
+    else if(p==='mdreports'||p==='initsum')nb=$('nv-reports');
     else if(p==='settings')nb=$('nv-settings');
   }else if(ktIsAssistantTeacher()&&p==='assistant'){
     nb=$('nv-'+(AST.tab==='report'?'reports':'dashboard'));
   }else nb=$('nv-'+p);
+  if(!nb&&p==='initsum')nb=$('nv-reports');
   if(nb)nb.classList.add('active');
+  if(p==='initsum'){try{kiLoad(false);}catch(e){console.error(e);}}
   if(p==='dashboard')renderDashboard();
   if(p==='assistant')renderAssistantPage();
   if(p==='teacherdocs')renderTeacherDocs();
@@ -16896,6 +17008,664 @@ async function ktOpenSurveyInbox(page){
       (rows.length?rows.map(function(m){return '<article style="border:1px solid #dbe5e4;border-radius:14px;padding:14px;margin:12px 0;"><b>'+ktEsc(m.thread_name||'Хэрэглэгч')+'</b><div style="font-size:11px;color:#64748b;margin:5px 0;">'+ktEsc(formatLocalDateTime(m.created_at))+'</div><div style="white-space:pre-wrap;overflow-wrap:anywhere;font-size:13px;line-height:1.65;">'+ktEsc(String(m.body||'').replace(KT_SURVEY_PREFIX+'\n',''))+'</div></article>';}).join(''):'<p>Одоогоор санал ирээгүй байна.</p>')+
       '<div style="display:flex;gap:8px;"><button class="ks-btn ks-btn--secondary" type="button" onclick="ktOpenSurveyInbox('+(p-1)+')" '+(p===0?'disabled':'')+'>← Өмнөх</button><button class="ks-btn ks-btn--secondary" type="button" onclick="ktOpenSurveyInbox('+p+')">↻ Шинэчлэх</button><button class="ks-btn ks-btn--secondary" type="button" onclick="ktOpenSurveyInbox('+(p+1)+')" '+((total!==null?(p+1)*30>=total:rows.length<30)?'disabled':'')+'>Дараах →</button></div>';
   }catch(e){if(String(ktUid)===uid&&token===KT_SURVEY_ADMIN.token)w.innerHTML='<p role="alert">Саналуудыг уншиж чадсангүй. Нэвтрэлт, холболтоо шалгаад дахин оролдоно уу.</p><button type="button" class="ks-btn ks-btn--secondary" onclick="ktOpenSurveyInbox('+p+')">Дахин оролдох</button>';}
+}
+
+
+/* =====================================================================
+   ГАРААНЫ / ҮР ДҮНГИЙН ҮНЭЛГЭЭНИЙ НЭГТГЭЛ (А/79 initialA79, finalA79)
+   - Өгөгдөл: арга зүйч → get_methodologist_teacher_workspace RPC-ийн буцаасан
+     багш нарын app_data (сервер талд хамрах хүрээ тогтоогдсон);
+     багш → зөвхөн өөрийн DB.
+   - Дэлгэц, хэвлэл, Excel бүгд нэг kiBuild() загвараас үүснэ.
+   - Тийм=1, Үгүй=0. Хоосон утгыг тооцохгүй. Хувь = Тийм ÷ (Тийм+Үгүй).
+   - Суралцахуйн чиглэлийн холбоосыг хэрэглэгч өөрөө баталгаажуулна
+     (DB.a79DomainMap); баталгаажаагүй шалгуурыг таамгаар ангилахгүй.
+   ===================================================================== */
+var KI={f:{stage:'initial',year:'all',age:'all',grp:'all',teacher:'all',dom:'all',gkey:''},status:'idle',error:'',gkeys:[],model:null,mode:'summary',mapAge:'3-4',mapDraft:null,remind:null,sending:false};
+var KI_AGE_ORDER=['2-3','3-4','4-5','5-6'];
+var KI_COLORS={physical:'#0891b2',social:'#db2777',cognitive:'#7c3aed',knowledge:'#2563eb',skill:'#d97706',disposition:'#16a34a'};
+var KI_STATUS={complete:'Бүрэн',partial:'Дутуу',none:'Эхлээгүй'};
+var KI_LEARN_LABEL={socemo:'Нийгэм, сэтгэл хөдлөл',movehealth:'Хөдөлгөөн, эрүүл мэнд',language:'Хэл яриа',nature:'Байгаль, нийгмийн орчин',math:'Математикийн энгийн төсөөлөл',art:'Зураг, урлал',music:'Хөгжим'};
+var KI_LEARN_ICON={socemo:'💝',movehealth:'🤸',language:'💬',nature:'🌿',math:'🔢',art:'🎨',music:'🎵'};
+function kiE(v){return ktEsc(String(v==null?'':v)).replace(/"/g,'&quot;');}
+function kiPct(one,done){return done?Math.round(one/done*1000)/10:null;}
+function kiPctTxt(p){return p===null||p===undefined?'Мэдээлэлгүй':String(p).replace(/\.0$/,'')+'%';}
+function kiDiffTxt(d){if(d===null||d===undefined)return '—';var r=Math.round(d*10)/10;return (r>0?'+':'')+String(r).replace(/\.0$/,'')+' нэгж хувь';}
+function kiColor(scope){return KI_COLORS[scope]||'#0d9488';}
+function kiLearnKeys(){var k=(typeof SUD!=='undefined'&&SUD)?Object.keys(SUD):[];return k.filter(function(x){return KI_LEARN_LABEL[x];});}
+function kiLearnColor(k){return (typeof SEC_BORDER!=='undefined'&&SEC_BORDER[k])||'#0d9488';}
+function kiStageLabel(st){return (st||KI.f.stage)==='final'?'Үр дүнгийн':'Гарааны';}
+function kiAgeKey(age){
+  var a=parseInt(age,10);
+  if(isNaN(a)||a<1||a>7)return null;
+  return ktA79AgeKey(a);
+}
+function kiAgeLabel(k){var c=KT_A79_INITIAL[k]||{};return ktA79AgeLabel(k)+(c.level&&k!=='2-3'?' · '+c.level+' түвшин':'');}
+function kiAgeGen(k){return k==='2-3'?'25–36 сарын':ktA79AgeLabel(k)+'ны';}
+function kiScopeKind(ageKey){
+  var cfg=KT_A79_INITIAL[ageKey]||{};
+  return cfg.groups?'хөгжлийн чиглэл':'шалгуурын ангилал';
+}
+function kiSchoolYear(iso){
+  if(!iso)return null;
+  var d=new Date(iso);if(isNaN(d.getTime()))return null;
+  var y=d.getFullYear();if(d.getMonth()<5)y--;
+  return y+'–'+(y+1);
+}
+function kiDateTxt(d){return d.getFullYear()+'.'+String(d.getMonth()+1).padStart(2,'0')+'.'+String(d.getDate()).padStart(2,'0')+' '+String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
+function kiRole(){
+  if(typeof ktIsAssistantTeacher==='function'&&ktIsAssistantTeacher())return 'assistant';
+  if(mdIsMethodologist())return 'methodologist';
+  return 'teacher';
+}
+function kiOwnerPreview(){return !!(typeof ktIsOwner==='function'&&ktIsOwner()&&typeof ktOwnerAs==='function'&&ktOwnerAs('methodologist'));}
+
+/* ---------- Суралцахуйн чиглэлийн холбоос (хэрэглэгчийн баталгаажуулсан) ---------- */
+function kiDomMap(){return (DB&&DB.a79DomainMap&&typeof DB.a79DomainMap==='object')?DB.a79DomainMap:{};}
+function kiLearnOf(ageKey,answerKey){var m=kiDomMap()[ageKey];var v=m&&m[answerKey];return (v&&KI_LEARN_LABEL[v])?v:null;}
+function kiMapCount(ageKey){
+  var cfg=KT_A79_INITIAL[ageKey];if(!cfg||cfg.groups)return {mapped:0,total:0};
+  var rows=ktA79Flat(cfg),n=0;rows.forEach(function(r){if(kiLearnOf(ageKey,r.answerKey))n++;});
+  return {mapped:n,total:rows.length};
+}
+
+/* Эх сурвалж: багш тус бүрийн workspace. Арга зүйчид зөвхөн серверээс ирсэн өгөгдлийг ашиглана. */
+function kiSources(){
+  var role=kiRole(),out=[];
+  if(role==='methodologist'){
+    var seen={};
+    mdApprovedRequests().forEach(function(r){
+      var uid=r.teacher_id;if(!uid||seen[uid]||!MD.data[uid])return;seen[uid]=1;
+      var p=MD.profiles[uid]||{};
+      out.push({uid:uid,name:p.name||'Багш',group:p.teacher_group||'',kinder:p.kinder||'',data:(MD.data[uid]||{}).data||{}});
+    });
+  }else if(role==='teacher'&&DB&&DB.user){
+    out.push({uid:String(ktUid||'self'),name:DB.user.name||'Багш',group:DB.user.group||'',kinder:DB.user.kinder||'',data:DB});
+  }
+  return out;
+}
+function kiAnswered(flat,ans){return flat.some(function(r){var v=ans[r.answerKey];return v===1||v===0;});}
+/* Бүх хүүхдийг нэг удаа (багш+хүүхдийн id-гаар) жагсаана. Хоёр үе шатны хариултыг хамт авна. */
+function kiChildRecords(stage){
+  stage=stage||KI.f.stage;
+  var recs=[],dup=0,noAge=0;
+  kiSources().forEach(function(src){
+    var seen={},kids=(src.data&&src.data.children)||[];
+    kids.forEach(function(c){
+      if(!c||c.id===null||c.id===undefined||c.id==='')return;
+      var cid=String(c.id);
+      if(seen[cid]){dup++;return;}seen[cid]=1;
+      var ageKey=kiAgeKey(c.age);
+      var grp=String(c.grp||src.group||'').trim()||'Бүлэг тодорхойгүй';
+      if(!ageKey){noAge++;return;}
+      var cfg=KT_A79_INITIAL[ageKey],flat=ktA79Flat(cfg);
+      var stI=((src.data.initialA79||{})[cid])||{},stF=((src.data.finalA79||{})[cid])||{};
+      var ansI=stI.answers||{},ansF=stF.answers||{};
+      var st=stage==='final'?stF:stI,ans=stage==='final'?ansF:ansI;
+      var year=kiAnswered(flat,ans)?(kiSchoolYear(st.updatedAt||st.createdAt)||'none'):null;
+      recs.push({src:src,child:c,cid:cid,ckey:src.uid+'|'+cid,name:c.name||'Хүүхэд',ageKey:ageKey,cfg:cfg,flat:flat,
+        answers:ans,ansI:ansI,ansF:ansF,group:grp,gkey:src.uid+'|'+grp,year:year});
+    });
+  });
+  return {recs:recs,dup:dup,noAge:noAge};
+}
+function kiEmptyStat(){return {one:0,zero:0,done:0,expected:0};}
+function kiAddStat(s,v){s.expected++;if(v===1||v===0){s.done++;if(v===1)s.one++;else s.zero++;}}
+function kiRowInDom(r,ageKey,dom){
+  if(dom==='all')return true;
+  if(dom.indexOf('L:')===0){var l=dom.slice(2);return l==='none'?(!KT_A79_INITIAL[ageKey].groups&&!kiLearnOf(ageKey,r.answerKey)):kiLearnOf(ageKey,r.answerKey)===l;}
+  return r.scope===dom;
+}
+/* Шүүлтүүрт тохирсон загвар. Энэ нэг объект дэлгэц, хэвлэл, Excel-д ашиглагдана. */
+function kiBuild(f){
+  f=f||KI.f;
+  var base=kiChildRecords(f.stage),otherYear=0,noScope=0;
+  var m={filters:f,stage:f.stage,kids:0,complete:0,partial:0,none:0,ans:kiEmptyStat(),ages:{},groups:{},children:[],recs:[],
+    dup:base.dup,noAge:base.noAge,otherYear:0,noScope:0,generated:new Date()};
+  base.recs.forEach(function(r){
+    if(f.teacher!=='all'&&r.src.uid!==f.teacher)return;
+    if(f.grp!=='all'&&r.group!==f.grp)return;
+    if(f.gkey&&r.gkey!==f.gkey)return;
+    if(f.age!=='all'&&r.ageKey!==f.age)return;
+    if(f.year!=='all'&&r.year!==null&&r.year!==f.year){otherYear++;return;}
+    var rows=r.flat.filter(function(x){return kiRowInDom(x,r.ageKey,f.dom);});
+    if(!rows.length){noScope++;return;}
+    var one=0,zero=0,done=0;
+    var A=m.ages[r.ageKey];
+    if(!A){
+      A=m.ages[r.ageKey]={key:r.ageKey,level:r.cfg.level,kids:0,complete:0,partial:0,none:0,ans:kiEmptyStat(),scopes:{},criteria:{},scopeOrder:[],learn:{},learnOrder:[],hasLearn:!r.cfg.groups};
+      ktA79Groups(r.cfg).forEach(function(g){
+        if(!rows.some(function(x){return x.scope===g[0];}))return;
+        A.scopes[g[0]]={key:g[0],label:g[1],icon:g[2],stat:kiEmptyStat(),crit:[]};A.scopeOrder.push(g[0]);
+      });
+      if(A.hasLearn){
+        kiLearnKeys().concat(['none']).forEach(function(lk){A.learn[lk]={key:lk,stat:kiEmptyStat(),crit:[]};});
+      }
+      r.flat.forEach(function(x){
+        if(!kiRowInDom(x,r.ageKey,f.dom)||!A.scopes[x.scope])return;
+        var lk=A.hasLearn?(kiLearnOf(r.ageKey,x.answerKey)||'none'):null;
+        var cr={row:x,learn:lk,stat:kiEmptyStat(),zeroKids:[]};A.criteria[x.answerKey]=cr;A.scopes[x.scope].crit.push(cr);
+        if(lk)A.learn[lk].crit.push(cr);
+      });
+      if(A.hasLearn)A.learnOrder=kiLearnKeys().concat(['none']).filter(function(lk){return A.learn[lk].crit.length;});
+    }
+    var G=m.groups[r.gkey];
+    if(!G){G=m.groups[r.gkey]={gkey:r.gkey,group:r.group,teacher:r.src.name,uid:r.src.uid,kids:0,complete:0,partial:0,none:0,ages:{}};}
+    var GA=G.ages[r.ageKey];
+    if(!GA){GA=G.ages[r.ageKey]={kids:0,complete:0,partial:0,none:0,scopes:{}};A.scopeOrder.forEach(function(k){GA.scopes[k]=kiEmptyStat();});}
+    rows.forEach(function(x){
+      var v=r.answers[x.answerKey];
+      if(v===1||v===0){done++;if(v===1)one++;else zero++;}
+      kiAddStat(m.ans,v);kiAddStat(A.ans,v);
+      if(A.scopes[x.scope])kiAddStat(A.scopes[x.scope].stat,v);
+      var cr=A.criteria[x.answerKey];
+      if(cr){kiAddStat(cr.stat,v);if(v===0)cr.zeroKids.push(r.name);if(cr.learn)kiAddStat(A.learn[cr.learn].stat,v);}
+      if(GA.scopes[x.scope])kiAddStat(GA.scopes[x.scope],v);
+    });
+    var status=done===0?'none':(done===rows.length?'complete':'partial');
+    [m,A,G,GA].forEach(function(o){o.kids++;o[status]++;});
+    m.recs.push({r:r,rows:rows});
+    m.children.push({teacher:r.src.name,uid:r.src.uid,group:r.group,gkey:r.gkey,name:r.name,ageKey:r.ageKey,status:status,
+      total:rows.length,done:done,one:one,zero:zero,pct:kiPct(one,done),year:r.year});
+  });
+  m.otherYear=otherYear;m.noScope=noScope;
+  m.coverage=kiPct(m.complete,m.kids);
+  m.startedPct=kiPct(m.complete+m.partial,m.kids);
+  m.pct=kiPct(m.ans.one,m.ans.done);
+  m.ageKeys=KI_AGE_ORDER.filter(function(k){return m.ages[k];});
+  m.groupList=Object.keys(m.groups).map(function(k){return m.groups[k];}).sort(function(a,b){return a.group.localeCompare(b.group,'mn')||a.teacher.localeCompare(b.teacher,'mn');});
+  m.children.sort(function(a,b){return a.group.localeCompare(b.group,'mn')||a.name.localeCompare(b.name,'mn');});
+  m.weak={};m.ageKeys.forEach(function(k){m.weak[k]=kiWeakList(m.ages[k]);});
+  m.cmp=kiCompare(m);
+  return m;
+}
+/* Анхаарах шалгуур: бодит хариулттай шалгуураас биелэлт хамгийн бага нь */
+function kiWeakList(A){
+  var arr=[];Object.keys(A.criteria).forEach(function(k){var c=A.criteria[k];if(c.stat.done&&c.stat.zero)arr.push(c);});
+  arr.sort(function(a,b){return kiPct(a.stat.one,a.stat.done)-kiPct(b.stat.one,b.stat.done)||b.stat.zero-a.stat.zero||a.row.no-b.row.no;});
+  return arr.slice(0,8);
+}
+/* Гараа ↔ үр дүн: ижил хүүхдийн ижил шалгуурыг хоёуланд нь бөглөсөн хосоор л харьцуулна */
+function kiCmpStat(){return {pairs:0,i1:0,f1:0};}
+function kiCompare(m){
+  var out={pairs:0,i1:0,f1:0,ages:{}};
+  m.recs.forEach(function(x){
+    var r=x.r,A=out.ages[r.ageKey];
+    if(!A){A=out.ages[r.ageKey]={all:kiCmpStat(),scopes:{},learn:{},kids:0};}
+    var any=false;
+    x.rows.forEach(function(row){
+      var a=r.ansI[row.answerKey],b=r.ansF[row.answerKey];
+      if(!((a===1||a===0)&&(b===1||b===0)))return;
+      any=true;
+      var add=function(s){s.pairs++;if(a===1)s.i1++;if(b===1)s.f1++;};
+      add(out);add(A.all);
+      if(!A.scopes[row.scope])A.scopes[row.scope]=kiCmpStat();add(A.scopes[row.scope]);
+      if(!r.cfg.groups){var lk=kiLearnOf(r.ageKey,row.answerKey)||'none';if(!A.learn[lk])A.learn[lk]=kiCmpStat();add(A.learn[lk]);}
+    });
+    if(any)A.kids++;
+  });
+  return out;
+}
+function kiCmpRow(s){var a=kiPct(s.i1,s.pairs),b=kiPct(s.f1,s.pairs);return {pairs:s.pairs,ip:a,fp:b,diff:(a===null||b===null)?null:Math.round((b-a)*10)/10};}
+
+/* Шүүлтүүрийн сонголтууд — бодит өгөгдлөөс */
+function kiFilterOptions(){
+  var base=kiChildRecords(KI.f.stage),o={years:{},ages:{},grps:{},teachers:{},doms:{},learn:false,noDate:false};
+  base.recs.forEach(function(r){
+    if(r.year==='none')o.noDate=true;else if(r.year)o.years[r.year]=1;
+    o.ages[r.ageKey]=1;o.grps[r.group]=1;o.teachers[r.src.uid]=r.src.name;
+  });
+  KI_AGE_ORDER.forEach(function(k){
+    if(!o.ages[k])return;
+    if(KI.f.age!=='all'&&KI.f.age!==k)return;
+    ktA79Groups(KT_A79_INITIAL[k]).forEach(function(g){
+      if(!o.doms[g[0]])o.doms[g[0]]={label:g[1],icon:g[2],ages:[]};
+      o.doms[g[0]].ages.push(k);
+    });
+    if(!KT_A79_INITIAL[k].groups&&kiMapCount(k).mapped)o.learn=true;
+  });
+  return o;
+}
+function kiFilterLabel(key,val){
+  if(val==='all'||!val)return 'Бүгд';
+  if(key==='age')return kiAgeLabel(val);
+  if(key==='year')return val==='none'?'Огноогүй үнэлгээ':val+' хичээлийн жил';
+  if(key==='teacher'){var s=kiSources().filter(function(x){return x.uid===val;})[0];return s?s.name:val;}
+  if(key==='dom'){
+    if(val.indexOf('L:')===0){var l=val.slice(2);return l==='none'?'Суралцахуйн чиглэлд холбоогүй шалгуур':'Суралцахуйн чиглэл: '+(KI_LEARN_LABEL[l]||l);}
+    var lab=val;KI_AGE_ORDER.forEach(function(k){ktA79Groups(KT_A79_INITIAL[k]).forEach(function(g){if(g[0]===val)lab=g[1];});});
+    return lab;
+  }
+  return val;
+}
+function kiFilterSummary(m){
+  var f=m.filters;
+  return [
+    ['Үнэлгээ',kiStageLabel(f.stage)+' үнэлгээ'],
+    ['Хичээлийн жил',kiFilterLabel('year',f.year)],['Нас',kiFilterLabel('age',f.age)],
+    ['Бүлэг',f.gkey?(m.groupList[0]?m.groupList[0].group:f.gkey.split('|').slice(1).join('|')):kiFilterLabel('grp',f.grp)],
+    ['Багш',f.gkey?(m.groupList[0]?m.groupList[0].teacher:''):(kiRole()==='teacher'?((DB.user&&DB.user.name)||'Өөрийн бүлэг'):kiFilterLabel('teacher',f.teacher))],
+    ['Чиглэл / ангилал',kiFilterLabel('dom',f.dom)]
+  ];
+}
+function kiKinder(){
+  var srcs=kiSources(),k=(DB.user&&DB.user.kinder)||'';
+  if(!k&&srcs[0])k=srcs[0].kinder;
+  return k||'Цэцэрлэг';
+}
+function kiMethodNotes(m){
+  var n=[];
+  n.push('Биелэлтийн хувь = Тийм ÷ (Тийм + Үгүй) × 100. Үнэлээгүй (хоосон) шалгуурыг «Үгүй» эсвэл 0 гэж тооцохгүй; хариулт байхгүй бол «Мэдээлэлгүй».');
+  n.push('Хувийг хүүхдийн хувиудыг дундажлахгүйгээр бүх бодит хариултын тооноос нэгтгэж тооцно. Нэг хүүхдийн нэг шалгуур нэг л хариулттай.');
+  n.push('Бүрэн бөглөсөн = тухайн хүүхдийн насны (сонгосон чиглэл/ангиллын) бүх шалгуурт Тийм эсвэл Үгүй тэмдэглэсэн. Дутуу = зарим нь бөглөгдсөн. Эхлээгүй = нэг ч шалгуур бөглөөгүй.');
+  n.push('Үнэлгээний хамрагдалт = бүрэн бөглөсөн хүүхэд ÷ сонгосон хүрээний нийт хүүхэд × 100. Чадварын биелэлт (Тийм-ийн хувь)-ээс тусдаа үзүүлэлт.');
+  n.push('«хариулт» гэдэг нь шалгуурын тэмдэглэгээний тоо бөгөөд хүүхдийн тоо биш.');
+  n.push('Хичээлийн жил: үнэлгээ хүүхэд бүрт нэг бүртгэлтэй, жил тусад нь хадгалагддаггүй. Жилийг үнэлгээг сүүлд хадгалсан огноогоор (6-р сараас дараа оны 5-р сар хүртэл) тодорхойлсон. Эхлээгүй хүүхэд аль ч жилд хамаарна.');
+  n.push('Суралцахуйн чиглэл: 3–6 насны А/79 шалгуур аппын өгөгдөлд Мэдлэг / Чадвар / Төлөвшил ангиллаар хадгалагддаг. Чиглэлийн нэгтгэлд зөвхөн хэрэглэгчийн «Чиглэлийн холбоос» хэсэгт баталгаажуулсан холбоосыг ашигласан; холбоогүй шалгуурыг «Холбоогүй» гэж тусад нь харуулна. 25–36 сарын хуудсанд заасан хөгжлийн чиглэлийг хэвээр ашигласан.');
+  n.push('Гараа ↔ үр дүнгийн харьцуулалт: зөвхөн ижил хүүхдийн ижил шалгуурыг хоёр үе шатанд хоёуланд нь бөглөсөн хосоор тооцно. Өөрчлөлтийг нэгж хувиар (үр дүн % − гараа %) харуулна.');
+  return n;
+}
+function kiWarnings(m){
+  var w=[];
+  if(m.otherYear)w.push(m.otherYear+' хүүхдийн үнэлгээ өөр хичээлийн жилд хадгалагдсан тул энэ сонголтоос хассан.');
+  if(m.noAge)w.push(m.noAge+' хүүхдийн нас бүртгэлгүй/буруу тул шалгуурын багц тодорхойлох боломжгүй — тооцоонд ороогүй. Хүүхдийн бүртгэлд насыг засна уу.');
+  if(m.noScope)w.push(m.noScope+' хүүхдийн насны шалгуурт сонгосон чиглэл/ангилал байхгүй тул энэ сонголтод ороогүй.');
+  if(m.dup)w.push(m.dup+' давхардсан хүүхдийн бүртгэлийг (ижил id) нэг удаа тоолсон.');
+  return w;
+}
+
+/* ---------- Ачаалалт ---------- */
+function kiOpen(){goPage('initsum');}
+function kiBack(){goPage(kiRole()==='methodologist'?'mdreports':'reports');}
+async function kiLoad(force){
+  var role=kiRole();
+  KI.mode='summary';KI.remind=null;
+  if(role==='assistant'){KI.status='denied';kiRender();return;}
+  if(role==='methodologist'){
+    if(force||!MD.loadedAt){
+      KI.status='loading';kiRender();
+      try{
+        await loadMethodologistDashboard(true);
+        var t=0;while(MD.loading&&t<200){await new Promise(function(r){setTimeout(r,150);});t++;}
+      }catch(e){MD.error=e.message||String(e);}
+      if(MD.error||!MD.loadedAt){KI.status='error';KI.error=MD.error||'Мэдээлэл ачаалж чадсангүй.';kiRender();return;}
+    }
+  }
+  KI.status='ready';KI.error='';
+  kiRender();
+}
+function kiSet(key,val){
+  KI.f[key]=val;KI.remind=null;
+  if(key==='age'){
+    var o=kiFilterOptions();if(KI.f.dom!=='all'&&KI.f.dom.indexOf('L:')!==0&&!o.doms[KI.f.dom])KI.f.dom='all';
+  }
+  kiRender();
+}
+function kiOpenGroup(i){var g=KI.gkeys[i];if(!g)return;KI.f.gkey=g;KI.remind=null;kiRender();try{$('pg-initsum').scrollIntoView({block:'start'});}catch(e){}}
+function kiCloseGroup(){KI.f.gkey='';KI.remind=null;kiRender();}
+function kiReset(){KI.f={stage:KI.f.stage,year:'all',age:'all',grp:'all',teacher:'all',dom:'all',gkey:''};KI.remind=null;kiRender();}
+/* Багш: ангийн нэгдсэн гарааны үнэлгээ (дэмжих СҮД-ийг төлөвлөгөөнд нэмэх хэсэг) рүү */
+function kiOpenClassResult(){
+  if(typeof hmActAssess!=='function'){toast('Гарааны үнэлгээний хэсэг олдсонгүй');return;}
+  KT_A79_SHOW_RESULT=true;KT_A79_RESULT_VIEW='class';
+  hmActAssess();
+  setTimeout(function(){try{renderInitialAssessment();}catch(e){}},120);
+}
+
+/* ---------- Дэлгэцийн рендер ---------- */
+function kiBarHtml(label,color,s,crit){
+  var p=kiPct(s.one,s.done),na=p===null;
+  return '<div class="ki-bar'+(crit?' ki-crit':'')+'"><div class="ki-bar__top"><span class="ki-bar__name"><i style="background:'+color+'"></i>'+label+'</span>'+
+    '<span class="ki-bar__val'+(na?' ki-bar__val--na':'')+'">'+kiPctTxt(p)+'</span></div>'+
+    '<div class="ki-bar__track'+(na?' ki-bar__track--na':'')+'" role="img" aria-label="'+kiE(kiPctTxt(p))+'">'+(na?'':'<div class="ki-bar__fill" style="width:'+Math.max(p,1)+'%;background:'+color+'"></div>')+'</div>'+
+    '<div class="ki-bar__meta">Тийм '+s.one+' · Үгүй '+s.zero+' · тооцоонд орсон '+s.done+' хариулт'+(s.expected-s.done?' · үнэлээгүй '+(s.expected-s.done):'')+'</div></div>';
+}
+function kiSelect(id,label,key,opts){
+  return '<div><label for="'+id+'">'+label+'</label><select id="'+id+'" onchange="kiSet(\''+key+'\',this.value)">'+
+    opts.map(function(o){
+      if(o[0]==='__grp')return o[1]?'<optgroup label="'+kiE(o[1])+'">':'</optgroup>';
+      return '<option value="'+kiE(o[0])+'"'+(String(KI.f[key])===String(o[0])?' selected':'')+'>'+kiE(o[1])+'</option>';}).join('')+'</select></div>';
+}
+function kiFiltersHtml(){
+  var o=kiFilterOptions(),role=kiRole();
+  var stages=[['initial','Гарааны үнэлгээ'],['final','Үр дүнгийн үнэлгээ']];
+  var years=[['all','Бүх жил']].concat(Object.keys(o.years).sort().reverse().map(function(y){return [y,y];}));
+  if(o.noDate)years.push(['none','Огноогүй үнэлгээ']);
+  var ages=[['all','Бүх нас']].concat(KI_AGE_ORDER.filter(function(k){return o.ages[k];}).map(function(k){return [k,kiAgeLabel(k)];}));
+  var grps=[['all','Бүх бүлэг']].concat(Object.keys(o.grps).sort(function(a,b){return a.localeCompare(b,'mn');}).map(function(g){return [g,g];}));
+  var teachers=[['all','Бүх багш']].concat(Object.keys(o.teachers).map(function(u){return [u,o.teachers[u]];}).sort(function(a,b){return a[1].localeCompare(b[1],'mn');}));
+  var doms=[['all','Бүх чиглэл / ангилал'],['__grp','Үнэлгээний хуудасны ангилал']].concat(Object.keys(o.doms).map(function(k){
+    var d=o.doms[k],ages=d.ages.map(ktA79AgeLabel).join(', ');
+    return [k,d.label+' — '+kiScopeKind(d.ages[0])+' ('+ages+')'];
+  }));
+  doms.push(['__grp','']);
+  if(o.learn){
+    doms.push(['__grp','Суралцахуйн чиглэл (баталгаажуулсан холбоос, 3–6 нас)']);
+    kiLearnKeys().forEach(function(k){doms.push(['L:'+k,KI_LEARN_ICON[k]+' '+KI_LEARN_LABEL[k]]);});
+    doms.push(['L:none','Холбоогүй шалгуур']);
+    doms.push(['__grp','']);
+  }
+  var valid=function(list,v){return list.some(function(x){return x[0]!=='__grp'&&String(x[0])===String(v);});};
+  [['year',years],['age',ages],['grp',grps],['teacher',teachers],['dom',doms]].forEach(function(x){if(!valid(x[1],KI.f[x[0]]))KI.f[x[0]]='all';});
+  return '<div class="ki-filters ki-filters--6 no-print" role="group" aria-label="Шүүлтүүр">'+
+    kiSelect('kiFStage','Үнэлгээ','stage',stages)+
+    kiSelect('kiFYear','Хичээлийн жил','year',years)+kiSelect('kiFAge','Нас','age',ages)+
+    kiSelect('kiFGrp','Бүлэг','grp',grps)+
+    (role==='methodologist'?kiSelect('kiFTeacher','Багш','teacher',teachers):'<div><label>Багш</label><select disabled><option>'+kiE((DB.user&&DB.user.name)||'Өөрийн бүлэг')+'</option></select></div>')+
+    kiSelect('kiFDom','Чиглэл / ангилал','dom',doms)+'</div>';
+}
+function kiKpiHtml(m){
+  var domNote=m.filters.dom!=='all'?'<small>сонгосон ангиллын шалгуураар</small>':'';
+  return '<div class="ki-kpis">'+
+    '<div class="ki-kpi"><b>'+m.kids+'</b><span>Нийт хүүхэд</span><small>сонгосон хүрээнд</small></div>'+
+    '<div class="ki-kpi ki-kpi--ok"><b>'+m.complete+'</b><span>Бүрэн бөглөсөн</span>'+domNote+'</div>'+
+    '<div class="ki-kpi ki-kpi--part"><b>'+m.partial+'</b><span>Дутуу бөглөсөн</span>'+domNote+'</div>'+
+    '<div class="ki-kpi ki-kpi--none"><b>'+m.none+'</b><span>Эхлээгүй</span>'+domNote+'</div>'+
+    '<div class="ki-kpi"><b>'+kiPctTxt(m.coverage)+'</b><span>Үнэлгээний хамрагдалт</span><small>'+m.complete+' / '+m.kids+' бүрэн</small></div></div>'+
+    '<details class="ki-info"><summary>ⓘ Хамрагдалт, биелэлтийг хэрхэн тооцсон бэ?</summary><ul>'+kiMethodNotes(m).map(function(x){return '<li>'+kiE(x)+'</li>';}).join('')+'</ul></details>';
+}
+function kiLearnBarsHtml(A){
+  var h='';
+  A.learnOrder.forEach(function(lk){
+    var L=A.learn[lk];
+    var lab=lk==='none'?'Холбоогүй шалгуур ('+L.crit.length+')':(KI_LEARN_ICON[lk]+' '+KI_LEARN_LABEL[lk]+' ('+L.crit.length+' шалгуур)');
+    h+=kiBarHtml(kiE(lab),lk==='none'?'#94a3b8':kiLearnColor(lk),L.stat,false);
+  });
+  return h;
+}
+function kiWeakHtml(m,k){
+  var list=m.weak[k];if(!list||!list.length)return '';
+  var teacherBtn=(kiRole()==='teacher'&&m.stage==='initial'&&k!=='2-3')?'<button class="ki-btn ki-btn--ghost ki-btn--sm no-print" onclick="kiOpenClassResult()">Дэмжих СҮД-ийг төлөвлөгөөнд нэмэх →</button>':'';
+  return '<div class="ki-weak"><div class="ki-h4" style="margin-top:4px">⚑ Анхаарах шалгуур — биелэлт хамгийн бага</div>'+
+    '<div class="ki-sub">«Үгүй» тэмдэглэгдсэн, бодит хариулттай шалгуурыг биелэлтийн хувиар эрэмбэлэв. Хүүхдийн нэрийг харахын тулд мөрийг дарна.</div>'+
+    list.map(function(c){
+      var p=kiPct(c.stat.one,c.stat.done);
+      return '<details class="ki-weak__row"><summary><span class="ki-weak__pct">'+kiPctTxt(p)+'</span><span class="ki-weak__txt">№'+c.row.no+'. '+kiE(c.row.text)+'<small>'+kiE(c.row.scopeLabel)+(c.learn&&c.learn!=='none'?' · '+kiE(KI_LEARN_LABEL[c.learn]):'')+' · Үгүй '+c.stat.zero+' / '+c.stat.done+' хариулт</small></span></summary>'+
+        '<div class="ki-weak__kids">Үгүй тэмдэглэгдсэн: '+kiE(c.zeroKids.join(', '))+'</div></details>';
+    }).join('')+teacherBtn+'</div>';
+}
+function kiCmpHtml(m,k){
+  var C=m.cmp.ages[k];if(!C||!C.all.pairs)return '';
+  var A=m.ages[k],rows=[];
+  var push=function(label,s,color){var r=kiCmpRow(s);rows.push('<tr><td><i class="ki-dot" style="background:'+color+'"></i>'+kiE(label)+'</td><td class="n">'+r.pairs+'</td><td class="n">'+kiPctTxt(r.ip)+'</td><td class="n">'+kiPctTxt(r.fp)+'</td><td class="n ki-diff '+(r.diff>0?'up':r.diff<0?'down':'')+'">'+kiDiffTxt(r.diff)+'</td></tr>');};
+  push('Бүх шалгуур',C.all,'#0d9488');
+  A.scopeOrder.forEach(function(sk){if(C.scopes[sk])push(A.scopes[sk].label,C.scopes[sk],kiColor(sk));});
+  if(A.hasLearn){kiLearnKeys().concat(['none']).forEach(function(lk){if(C.learn[lk])push(lk==='none'?'Холбоогүй шалгуур':KI_LEARN_LABEL[lk],C.learn[lk],lk==='none'?'#94a3b8':kiLearnColor(lk));});}
+  return '<div class="ki-h4">↗ Гарааны → үр дүнгийн харьцуулалт</div><div class="ki-sub">'+C.kids+' хүүхдийн, хоёр үе шатанд хоёуланд нь бөглөсөн '+C.all.pairs+' шалгуурын хосоор тооцов.</div>'+
+    '<div class="ki-tbl-wrap"><table class="ki-tbl ki-tbl--cmp"><thead><tr><th>Чиглэл / ангилал</th><th class="n">Хос</th><th class="n">Гараа</th><th class="n">Үр дүн</th><th class="n">Өөрчлөлт</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+}
+function kiAgeSectionHtml(m,k){
+  var A=m.ages[k],kind=kiScopeKind(k);
+  var h='<section class="ki-sec" aria-label="'+kiE(kiAgeLabel(k))+'"><h3>'+kiE(kiAgeLabel(k))+'</h3>'+
+    '<div class="ki-sub">'+A.kids+' хүүхэд · бүрэн '+A.complete+', дутуу '+A.partial+', эхлээгүй '+A.none+' · хамрагдалт '+kiPctTxt(kiPct(A.complete,A.kids))+' · нийт биелэлт <b>'+kiPctTxt(kiPct(A.ans.one,A.ans.done))+'</b> ('+A.ans.done+' хариулт)</div>';
+  if(A.hasLearn){
+    var mc=kiMapCount(k);
+    h+='<div class="ki-h4">Суралцахуйн чиглэлээр (баталгаажуулсан холбоос)</div>';
+    if(mc.mapped){
+      h+='<div class="ki-sub">'+mc.mapped+' / '+mc.total+' шалгуур чиглэлтэй холбогдсон.'+(mc.mapped<mc.total?' Холбоогүй шалгуурыг тусад нь харуулав.':'')+' <button class="ki-linkbtn no-print" onclick="kiOpenMap(\''+k+'\')">Холбоос засах</button></div>'+kiLearnBarsHtml(A);
+    }else{
+      h+='<div class="ki-empty-mini">Энэ насны шалгуурыг суралцахуйн чиглэлтэй холбоогүй байна. <button class="ki-linkbtn no-print" onclick="kiOpenMap(\''+k+'\')">Чиглэлийн холбоос тохируулах →</button></div>';
+    }
+  }
+  h+='<div class="ki-h4">'+(kind==='хөгжлийн чиглэл'?'Хөгжлийн чиглэл бүрийн харьцуулалт':'Мэдлэг / Чадвар / Төлөвшил ангиллын харьцуулалт')+'</div>';
+  A.scopeOrder.forEach(function(sk){var S=A.scopes[sk];h+=kiBarHtml(kiE(S.icon+' '+S.label),kiColor(sk),S.stat,false);});
+  h+=kiWeakHtml(m,k);
+  h+=kiCmpHtml(m,k);
+  A.scopeOrder.forEach(function(sk){
+    var S=A.scopes[sk];
+    h+='<details class="ki-det"'+(m.filters.dom!=='all'||m.filters.gkey?' open':'')+'><summary><i style="background:'+kiColor(sk)+'"></i>'+kiE(S.icon+' '+S.label)+' — шалгуур тус бүр<em>'+S.crit.length+' шалгуур · '+kiPctTxt(kiPct(S.stat.one,S.stat.done))+'</em></summary>';
+    S.crit.forEach(function(cr){h+=kiBarHtml('№'+cr.row.no+'. '+kiE(cr.row.text)+(cr.learn&&cr.learn!=='none'?' <span class="ki-tag">'+kiE(KI_LEARN_LABEL[cr.learn])+'</span>':''),kiColor(sk),cr.stat,true);});
+    h+='</details>';
+  });
+  /* Бүлгийн харьцуулалт — зөвхөн ижил насны шалгуураар */
+  var gl=m.groupList.filter(function(g){return g.ages[k];});
+  if(gl.length&&!m.filters.gkey){
+    h+='<div class="ki-h4">Бүлгийн нэгтгэл — зөвхөн '+kiE(kiAgeGen(k))+' хүүхдүүд, ижил шалгуураар</div><div class="ki-tbl-wrap"><table class="ki-tbl"><thead><tr><th>Бүлэг</th><th>Багш</th><th class="n">Хүүхэд</th><th class="n">Бүрэн</th><th class="n">Дутуу</th><th class="n">Эхлээгүй</th><th class="n">Хамрагдалт</th>'+
+      A.scopeOrder.map(function(sk){return '<th class="n">'+kiE(A.scopes[sk].label)+'</th>';}).join('')+'</tr></thead><tbody>';
+    gl.forEach(function(g){
+      var GA=g.ages[k],idx=KI.gkeys.indexOf(g.gkey);if(idx<0){KI.gkeys.push(g.gkey);idx=KI.gkeys.length-1;}
+      var mixed=Object.keys(g.ages).length>1;
+      h+='<tr><td><button class="ki-glink" onclick="kiOpenGroup('+idx+')">'+kiE(g.group)+'</button>'+(mixed?'<div style="font-size:10px;color:#64748b">холимог насны бүлэг</div>':'')+'</td><td>'+kiE(g.teacher)+'</td><td class="n">'+GA.kids+'</td><td class="n">'+GA.complete+'</td><td class="n">'+GA.partial+'</td><td class="n">'+GA.none+'</td><td class="n">'+kiPctTxt(kiPct(GA.complete,GA.kids))+'</td>'+
+        A.scopeOrder.map(function(sk){var s=GA.scopes[sk];return '<td class="n">'+kiPctTxt(kiPct(s.one,s.done))+'<div style="font-size:9.5px;color:#94a3b8">'+s.done+' хариулт</div></td>';}).join('')+'</tr>';
+    });
+    h+='</tbody></table></div>';
+  }
+  return h+'</section>';
+}
+function kiChildrenTableHtml(m){
+  if(!m.children.length)return '';
+  return '<section class="ki-sec"><h3>Хүүхэд тус бүрийн бөглөлт</h3><div class="ki-sub">Хүүхдийн хувь нь зөвхөн тухайн хүүхдийн бодит хариултаас; нэгтгэлийн хувьд хүүхдийн хувийг дундажлаагүй.</div><div class="ki-tbl-wrap"><table class="ki-tbl"><thead><tr><th>Хүүхэд</th><th>Нас</th><th>Төлөв</th><th class="n">Бөглөсөн</th><th class="n">Тийм</th><th class="n">Үгүй</th><th class="n">Биелэлт</th></tr></thead><tbody>'+
+    m.children.map(function(c){return '<tr><td>'+kiE(c.name)+'</td><td>'+kiE(ktA79AgeLabel(c.ageKey))+'</td><td><span class="ki-pill ki-pill--'+c.status+'">'+KI_STATUS[c.status]+'</span></td><td class="n">'+c.done+' / '+c.total+'</td><td class="n">'+c.one+'</td><td class="n">'+c.zero+'</td><td class="n">'+kiPctTxt(c.pct)+'</td></tr>';}).join('')+
+    '</tbody></table></div></section>';
+}
+
+/* ---------- Дутуу үнэлгээг нөхүүлэх хүсэлт (арга зүйч → багш) ---------- */
+function kiRemindText(m){
+  var g=m.groupList[0];if(!g)return '';
+  var part=m.children.filter(function(c){return c.status==='partial';}),none=m.children.filter(function(c){return c.status==='none';});
+  var t=kiStageLabel(m.stage)+' үнэлгээ нөхөх хүсэлт — '+g.group+'\n';
+  if(part.length)t+='\nДутуу бөглөсөн ('+part.length+'): '+part.map(function(c){return c.name+' ('+c.done+'/'+c.total+')';}).join(', ');
+  if(none.length)t+='\nЭхлээгүй ('+none.length+'): '+none.map(function(c){return c.name;}).join(', ');
+  if(t.length>1700)t=t.slice(0,1700)+'…\n(жагсаалт урт тул товчлов — дэлгэрэнгүйг нэгтгэлийн тайлангаас харна уу)';
+  t+='\n\nДээрх хүүхдүүдийн '+kiStageLabel(m.stage).toLowerCase()+' үнэлгээг бүрэн бөглөж, хадгална уу. Бөглөөгүй шалгуурыг «Үгүй» гэж тэмдэглэх шаардлагагүй — зөвхөн ажигласан үр дүнгээ тэмдэглэнэ.';
+  return t;
+}
+function kiRemindHtml(m){
+  if(kiRole()!=='methodologist'||!m.filters.gkey||!m.groupList[0])return '';
+  var todo=m.partial+m.none;if(!todo)return '<div class="ki-good no-print">✓ Энэ бүлгийн '+kiStageLabel(m.stage).toLowerCase()+' үнэлгээ сонгосон хүрээнд бүрэн бөглөгдсөн.</div>';
+  if(kiOwnerPreview())return '<div class="ki-note no-print">Админ preview горимд багшид хүсэлт илгээхгүй.</div>';
+  if(!KI.remind)return '<div class="no-print" style="margin:0 0 12px"><button class="ki-btn ki-btn--ghost" onclick="kiRemindOpen()">📨 Дутуу үнэлгээг нөхөх хүсэлт багшид илгээх ('+todo+' хүүхэд)</button></div>';
+  return '<div class="ki-remind no-print"><label for="kiRemindMsg"><b>Багш '+kiE(m.groupList[0].teacher)+'-д илгээх зөвлөгөө</b> (засаж болно)</label>'+
+    '<textarea id="kiRemindMsg" rows="7" maxlength="2000">'+kiE(KI.remind.text)+'</textarea>'+
+    '<div class="ki-actions" style="margin:8px 0 0"><button class="ki-btn" onclick="kiRemindSend()" '+(KI.sending?'disabled':'')+'>'+(KI.sending?'Илгээж байна…':'Илгээх')+'</button><button class="ki-btn ki-btn--ghost" onclick="KI.remind=null;kiRender()">Болих</button></div>'+
+    '<div class="ki-sub" style="margin:6px 0 0">Багшийн «Арга зүйчийн зөвлөгөө» хэсэгт «Үнэлгээ» төрлөөр очно.</div></div>';
+}
+function kiRemindOpen(){var m=KI.model||kiBuild(KI.f);KI.remind={gkey:KI.f.gkey,uid:(m.groupList[0]||{}).uid,text:kiRemindText(m)};kiRender();var t=$('kiRemindMsg');if(t)t.focus();}
+async function kiRemindSend(){
+  if(!KI.remind||KI.sending)return;
+  var ta=$('kiRemindMsg'),msg=((ta&&ta.value)||KI.remind.text||'').trim();
+  if(!msg){toast('Зөвлөгөөгөө бичнэ үү');return;}
+  if(msg.length>2000){toast('Мессеж 2000 тэмдэгтээс урт байна ('+msg.length+'). Товчилно уу.');return;}
+  if(kiOwnerPreview()||!ktUid||!KI.remind.uid){toast('Илгээх боломжгүй байна');return;}
+  KI.remind.text=msg;KI.sending=true;kiRender();
+  try{
+    var r=await ktSB.from('methodologist_feedback').insert({methodologist_id:ktUid,teacher_id:KI.remind.uid,feedback_type:'assessment',message:msg}).select().single();
+    if(r.error)throw r.error;
+    if(MD.feedback&&r.data)MD.feedback.unshift(r.data);
+    KI.remind=null;toast('Хүсэлт багшид илгээгдлээ ✓');
+  }catch(e){toast('Илгээхэд алдаа: '+(e.message||e));}
+  KI.sending=false;kiRender();
+}
+
+/* ---------- Чиглэлийн холбоос тохируулах ---------- */
+function kiOpenMap(age){
+  KI.mode='map';KI.mapAge=age&&KT_A79_INITIAL[age]&&!KT_A79_INITIAL[age].groups?age:'3-4';
+  KI.mapDraft=JSON.parse(JSON.stringify(kiDomMap()));
+  kiRender();try{$('pg-initsum').scrollIntoView({block:'start'});}catch(e){}
+}
+function kiMapSet(ak,v){var a=KI.mapAge;if(!KI.mapDraft[a])KI.mapDraft[a]={};if(v)KI.mapDraft[a][ak]=v;else delete KI.mapDraft[a][ak];var c=$('kiMapCount');if(c)c.textContent=kiMapDraftCount(a);}
+function kiMapDraftCount(a){var rows=ktA79Flat(KT_A79_INITIAL[a]),d=KI.mapDraft[a]||{},n=0;rows.forEach(function(r){if(d[r.answerKey]&&KI_LEARN_LABEL[d[r.answerKey]])n++;});return n+' / '+rows.length+' холбогдсон';}
+function kiMapAge(a){KI.mapAge=a;kiRender();}
+function kiMapUseHint(ak,v){kiMapSet(ak,v);var s=$('kiMapSel_'+ak.replace(/[^a-zA-Z0-9_-]/g,'_'));if(s)s.value=v;}
+function kiMapSave(){
+  DB.a79DomainMap=KI.mapDraft||{};
+  try{saveDB();}catch(e){console.error(e);toast('Хадгалахад алдаа гарлаа');return;}
+  KI.mode='summary';KI.mapDraft=null;toast('Чиглэлийн холбоос хадгалагдлаа ✓');kiRender();
+}
+function kiMapCancel(){KI.mode='summary';KI.mapDraft=null;kiRender();}
+function kiMapHtml(){
+  var a=KI.mapAge,cfg=KT_A79_INITIAL[a],rows=ktA79Flat(cfg),d=KI.mapDraft[a]||{},keys=kiLearnKeys();
+  var tabs=['3-4','4-5','5-6'].map(function(k){return '<button class="'+(k===a?'on':'')+'" onclick="kiMapAge(\''+k+'\')">'+kiE(ktA79AgeLabel(k))+'</button>';}).join('');
+  var lastScope='',list='';
+  rows.forEach(function(r){
+    if(r.scope!==lastScope){lastScope=r.scope;list+='<div class="ki-map__scope">'+kiE(r.scopeLabel)+' <small>(ангилал — суралцахуйн чиглэл биш)</small></div>';}
+    var hint=(typeof ktA79BestSud==='function')?ktA79BestSud(r,a):null,cur=d[r.answerKey]||'';
+    var id='kiMapSel_'+r.answerKey.replace(/[^a-zA-Z0-9_-]/g,'_');
+    list+='<div class="ki-map__row"><div class="ki-map__txt"><b>№'+r.no+'</b> '+kiE(r.text)+
+      (hint&&KI_LEARN_LABEL[hint.dir]&&hint.dir!==cur?'<div class="ki-map__hint">Текстийн төстэй байдлаар санал: '+kiE(KI_LEARN_LABEL[hint.dir])+' <button class="ki-linkbtn" onclick="kiMapUseHint(\''+kiE(r.answerKey)+'\',\''+hint.dir+'\')">сонгох</button></div>':'')+'</div>'+
+      '<select id="'+id+'" aria-label="№'+r.no+' шалгуурын суралцахуйн чиглэл" onchange="kiMapSet(\''+kiE(r.answerKey)+'\',this.value)"><option value="">— Холбоогүй —</option>'+
+      keys.map(function(k){return '<option value="'+k+'"'+(cur===k?' selected':'')+'>'+kiE(KI_LEARN_ICON[k]+' '+KI_LEARN_LABEL[k])+'</option>';}).join('')+'</select></div>';
+  });
+  return '<div class="ki-head"><div><b>🧭 Суралцахуйн чиглэлийн холбоос</b><span>А/79 шалгуур бүр аль суралцахуйн чиглэлд хамаарахыг та өөрөө баталгаажуулна. Сонгоогүй шалгуур «Холбоогүй» хэвээр үлдэнэ.</span></div><div style="display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end"><button class="ki-btn" onclick="kiMapSave()">💾 Хадгалах</button><button class="ki-back" onclick="kiMapCancel()">← Буцах</button></div></div>'+
+    '<div class="ki-note">«Санал» нь шалгуурын текстийг СҮД-тэй харьцуулсан автомат төстэй байдал бөгөөд баталгаа биш. Зөвхөн таны сонгосон утгаар тайлан гарна. Хадгалсны дараа таны бүртгэлд синк хийгдэнэ; '+(kiRole()==='methodologist'?'энэ холбоос таны арга зүйчийн тайланд хэрэглэгдэнэ (багш нарын үнэлгээг өөрчлөхгүй).':'зөвхөн таны тайланд хэрэглэгдэнэ.')+'</div>'+
+    '<div class="ki-map__tabs" role="tablist">'+tabs+'</div><div class="ki-sub"><b id="kiMapCount">'+kiMapDraftCount(a)+'</b> · '+kiE(kiAgeLabel(a))+'</div>'+
+    '<div class="ki-map">'+list+'</div>'+
+    '<div class="ki-map__bar"><button class="ki-btn" onclick="kiMapSave()">💾 Хадгалах (бүх нас)</button><button class="ki-btn ki-btn--ghost" onclick="kiMapCancel()">Болих</button></div>';
+}
+
+function kiRender(){
+  var root=$('kiPage');if(!root)return;
+  if(KI.f.stage!=='final')KI.f.stage='initial';
+  if(KI.mode==='map'&&KI.status==='ready'&&KI.mapDraft){root.innerHTML=kiMapHtml();return;}
+  var head='<div class="ki-head"><div><b>📊 '+kiStageLabel()+' үнэлгээний нэгтгэл</b><span>'+kiE(kiKinder())+' · А/79 · '+(kiRole()==='methodologist'?'холбогдсон багш нарын бүлгүүд':'өөрийн бүлэг')+'</span></div><button class="ki-back no-print" onclick="kiBack()">← Буцах</button></div>';
+  if(KI.status==='denied'){root.innerHTML=head+'<div class="ki-state"><b>Эрх хүрэлцэхгүй</b>Үнэлгээний нэгтгэлийг бүлгийн багш болон арга зүйч харна.</div>';return;}
+  if(KI.status==='loading'||KI.status==='idle'){root.innerHTML=head+'<div class="ki-state" role="status" aria-live="polite"><b>Ачаалж байна…</b>Багш нарын үнэлгээг уншиж байна.</div>';return;}
+  if(KI.status==='error'){root.innerHTML=head+'<div class="ki-state ki-state--err" role="alert"><b>Алдаа гарлаа</b>'+kiE(KI.error)+'<br><button class="ki-btn" onclick="kiLoad(true)">↻ Дахин оролдох</button></div>';return;}
+  KI.gkeys=[];
+  var filters=kiFiltersHtml();
+  var m=kiBuild(KI.f);KI.model=m;
+  var acts='<div class="ki-actions no-print"><button class="ki-btn" onclick="kiPrint()" '+(m.kids?'':'disabled')+'>🖨️ Хэвлэх / PDF хадгалах</button><button class="ki-btn ki-btn--ghost" onclick="kiExportXlsx()" '+(m.kids?'':'disabled')+'>⬇ Excel (.xlsx) татах</button><button class="ki-btn ki-btn--ghost" onclick="kiOpenMap()">🧭 Чиглэлийн холбоос</button><button class="ki-btn ki-btn--ghost" onclick="kiLoad(true)">↻ Шинэчлэх</button>'+
+    (KI.f.year!=='all'||KI.f.age!=='all'||KI.f.grp!=='all'||KI.f.teacher!=='all'||KI.f.dom!=='all'||KI.f.gkey?'<button class="ki-btn ki-btn--ghost" onclick="kiReset()">Шүүлтүүр арилгах</button>':'')+'</div>';
+  var banner='';
+  if(KI.f.gkey){
+    var g=m.groupList[0];
+    banner='<div class="ki-detail-banner"><div><b>Бүлгийн дэлгэрэнгүй: '+kiE(g?g.group:KI.f.gkey.split('|').slice(1).join('|'))+'</b><span>Багш: '+kiE(g?g.teacher:'—')+(g&&Object.keys(g.ages).length>1?' · Холимог насны бүлэг — нас тус бүрийг тусад нь харуулав':'')+'</span></div><button class="ki-back no-print" onclick="kiCloseGroup()">× Хаах</button></div>'+kiRemindHtml(m);
+  }
+  var warn=kiWarnings(m);
+  var notes=warn.length?'<div class="ki-note">'+warn.map(function(x){return '⚠ '+kiE(x);}).join('<br>')+'</div>':'';
+  var src=kiSources();
+  var body;
+  if(!src.length){
+    body='<div class="ki-state"><b>Мэдээлэлгүй</b>'+(kiRole()==='methodologist'?'Танд холбогдсон багш эсвэл тэдний өгөгдөл одоогоор алга.':'Бүлгийн мэдээлэл олдсонгүй.')+'</div>';
+  }else if(!m.kids){
+    body='<div class="ki-state"><b>Мэдээлэлгүй</b>Сонгосон шүүлтүүрт тохирох хүүхэд алга.</div>';
+  }else{
+    body=kiKpiHtml(m)+(m.ans.done?'':'<div class="ki-state" style="margin-bottom:12px"><b>Үнэлгээ хараахан бөглөгдөөгүй</b>Сонгосон хүрээнд Тийм/Үгүй тэмдэглэгээ алга — биелэлтийн хувь «Мэдээлэлгүй» гэж харагдана.</div>')+
+      m.ageKeys.map(function(k){return kiAgeSectionHtml(m,k);}).join('')+(KI.f.gkey?kiChildrenTableHtml(m):'');
+  }
+  var unmapped=m.ageKeys.filter(function(k){return k!=='2-3'&&kiMapCount(k).mapped<kiMapCount(k).total;});
+  var notice=unmapped.length?'<div class="ki-note"><b>Суралцахуйн чиглэлийн холбоос дутуу:</b> '+unmapped.map(function(k){var c=kiMapCount(k);return kiE(ktA79AgeLabel(k))+' — '+c.mapped+'/'+c.total;}).join(', ')+' шалгуур холбогдсон. Мэдлэг / Чадвар / Төлөвшил нь ангилал бөгөөд суралцахуйн чиглэл биш; холбоогүй шалгуурыг таамаглаж ангилаагүй. <button class="ki-linkbtn no-print" onclick="kiOpenMap(\''+unmapped[0]+'\')">Холбоос тохируулах →</button></div>':'';
+  root.innerHTML=head+acts+filters+banner+notes+notice+body;
+}
+
+/* ---------- Хэвлэх / PDF ---------- */
+function kiPrintBar(label,color,s){
+  var p=kiPct(s.one,s.done);
+  return '<div class="kb"><div class="kt"><span>'+label+'</span><b>'+kiPctTxt(p)+'</b></div><div class="tr">'+(p===null?'':'<div class="fl" style="width:'+Math.max(p,1)+'%;background:'+color+'"></div>')+'</div><div class="mt">Тийм '+s.one+' · Үгүй '+s.zero+' · '+s.done+' хариулт'+(s.expected-s.done?' · үнэлээгүй '+(s.expected-s.done):'')+'</div></div>';
+}
+function kiPrintHtml(m){
+  var f=kiFilterSummary(m),dt=m.generated;
+  var css='<style>.kip{font-family:Arial,"Segoe UI",sans-serif;color:#111;font-size:10.5pt;line-height:1.45}.kip h1{font-size:16pt;text-align:center;margin:0 0 2px;color:#0f766e}.kip .sub{text-align:center;color:#444;margin-bottom:8px}'+
+    '.kip table{width:100%;border-collapse:collapse;margin:6px 0 10px}.kip th,.kip td{border:1px solid #9ca3af;padding:4px 5px;vertical-align:top;font-size:9.5pt}.kip th{background:#f1f5f9}.kip td.n{text-align:right;white-space:nowrap}'+
+    '.kip h2{font-size:12.5pt;color:#0f766e;margin:14px 0 5px;border-bottom:1.5px solid #99f6e4;padding-bottom:3px;break-after:avoid;page-break-after:avoid}.kip h3{font-size:11pt;margin:9px 0 4px;break-after:avoid;page-break-after:avoid}'+
+    '.kip .kb{margin:0 0 6px;break-inside:avoid;page-break-inside:avoid}.kip .kt{display:flex;justify-content:space-between;gap:10px}.kip .kt span{flex:1}.kip .kt b{white-space:nowrap}'+
+    '.kip .tr{height:9px;background:#e5e7eb;border-radius:5px;overflow:hidden;margin-top:2px;-webkit-print-color-adjust:exact;print-color-adjust:exact}.kip .fl{height:100%;-webkit-print-color-adjust:exact;print-color-adjust:exact}.kip .mt{font-size:8.5pt;color:#555}'+
+    '.kip .kp{display:grid;grid-template-columns:repeat(5,1fr);gap:5px;margin:8px 0}.kip .kp div{border:1px solid #bbb;padding:6px;text-align:center}.kip .kp b{display:block;font-size:14pt;color:#0f766e}'+
+    '.kip .box{border:1px solid #d1d5db;padding:6px 8px;font-size:8.8pt;color:#333;margin:6px 0;break-inside:avoid;page-break-inside:avoid}.kip .blk{break-inside:avoid;page-break-inside:avoid}.kip tr{break-inside:avoid;page-break-inside:avoid}.kip thead{display:table-header-group}</style>';
+  var h=css+'<div class="kip"><h1>'+kiE(kiStageLabel(m.stage).toUpperCase())+' ҮНЭЛГЭЭНИЙ НЭГТГЭЛ</h1><div class="sub">'+kiE(kiKinder())+' · А/79</div>'+
+    '<table><tr>'+f.map(function(x){return '<th>'+kiE(x[0])+'</th>';}).join('')+'<th>Үүсгэсэн огноо</th></tr><tr>'+f.map(function(x){return '<td>'+kiE(x[1])+'</td>';}).join('')+'<td>'+kiE(kiDateTxt(dt))+'</td></tr></table>'+
+    '<div class="kp"><div><b>'+m.kids+'</b>Нийт хүүхэд</div><div><b>'+m.complete+'</b>Бүрэн бөглөсөн</div><div><b>'+m.partial+'</b>Дутуу бөглөсөн</div><div><b>'+m.none+'</b>Эхлээгүй</div><div><b>'+kiPctTxt(m.coverage)+'</b>Хамрагдалт</div></div>';
+  var warn=kiWarnings(m);if(warn.length)h+='<div class="box">'+warn.map(kiE).join('<br>')+'</div>';
+  m.ageKeys.forEach(function(k){
+    var A=m.ages[k];
+    h+='<div class="blk"><h2>'+kiE(kiAgeLabel(k))+'</h2><div class="mt">'+A.kids+' хүүхэд · бүрэн '+A.complete+', дутуу '+A.partial+', эхлээгүй '+A.none+' · хамрагдалт '+kiPctTxt(kiPct(A.complete,A.kids))+' · нийт биелэлт '+kiPctTxt(kiPct(A.ans.one,A.ans.done))+' ('+A.ans.done+' хариулт)</div>';
+    h+='<h3>'+(kiScopeKind(k)==='хөгжлийн чиглэл'?'Хөгжлийн чиглэл бүрийн харьцуулалт':'Мэдлэг / Чадвар / Төлөвшил ангиллын харьцуулалт')+'</h3>';
+    A.scopeOrder.forEach(function(sk){var S=A.scopes[sk];h+=kiPrintBar(kiE(S.label),kiColor(sk),S.stat);});
+    h+='</div>';
+    if(A.hasLearn){
+      var mc=kiMapCount(k);
+      h+='<div class="blk"><h3>Суралцахуйн чиглэлээр (баталгаажуулсан холбоос: '+mc.mapped+'/'+mc.total+' шалгуур)</h3>';
+      if(mc.mapped)A.learnOrder.forEach(function(lk){var L=A.learn[lk];h+=kiPrintBar(kiE(lk==='none'?'Холбоогүй шалгуур ('+L.crit.length+')':KI_LEARN_LABEL[lk]+' ('+L.crit.length+' шалгуур)'),lk==='none'?'#94a3b8':kiLearnColor(lk),L.stat);});
+      else h+='<div class="mt">Шалгуурыг суралцахуйн чиглэлтэй холбоогүй тул чиглэлээр нэгтгээгүй.</div>';
+      h+='</div>';
+    }
+    var wl=m.weak[k];
+    if(wl&&wl.length){
+      h+='<h3>Анхаарах шалгуур (биелэлт хамгийн бага)</h3><table><thead><tr><th>№</th><th>Шалгуур</th><th>Ангилал</th><th>Үгүй</th><th>Хариулт</th><th>Биелэлт</th><th>Үгүй тэмдэглэгдсэн хүүхэд</th></tr></thead><tbody>'+
+        wl.map(function(c){return '<tr><td class="n">'+c.row.no+'</td><td>'+kiE(c.row.text)+'</td><td>'+kiE(c.row.scopeLabel)+'</td><td class="n">'+c.stat.zero+'</td><td class="n">'+c.stat.done+'</td><td class="n">'+kiPctTxt(kiPct(c.stat.one,c.stat.done))+'</td><td>'+kiE(c.zeroKids.join(', '))+'</td></tr>';}).join('')+'</tbody></table>';
+    }
+    var C=m.cmp.ages[k];
+    if(C&&C.all.pairs){
+      var cr=[['Бүх шалгуур',C.all]];A.scopeOrder.forEach(function(sk){if(C.scopes[sk])cr.push([A.scopes[sk].label,C.scopes[sk]]);});
+      if(A.hasLearn)kiLearnKeys().concat(['none']).forEach(function(lk){if(C.learn[lk])cr.push([lk==='none'?'Холбоогүй шалгуур':KI_LEARN_LABEL[lk],C.learn[lk]]);});
+      h+='<h3>Гарааны → үр дүнгийн харьцуулалт ('+C.kids+' хүүхэд, '+C.all.pairs+' хос)</h3><table><thead><tr><th>Чиглэл / ангилал</th><th>Хос</th><th>Гараа</th><th>Үр дүн</th><th>Өөрчлөлт</th></tr></thead><tbody>'+
+        cr.map(function(x){var r=kiCmpRow(x[1]);return '<tr><td>'+kiE(x[0])+'</td><td class="n">'+r.pairs+'</td><td class="n">'+kiPctTxt(r.ip)+'</td><td class="n">'+kiPctTxt(r.fp)+'</td><td class="n">'+kiDiffTxt(r.diff)+'</td></tr>';}).join('')+'</tbody></table>';
+    }
+    var gl=m.groupList.filter(function(g){return g.ages[k];});
+    if(gl.length){
+      h+='<h3>Бүлгийн нэгтгэл</h3><table><thead><tr><th>Бүлэг</th><th>Багш</th><th>Хүүхэд</th><th>Бүрэн</th><th>Дутуу</th><th>Эхлээгүй</th><th>Хамрагдалт</th>'+A.scopeOrder.map(function(sk){return '<th>'+kiE(A.scopes[sk].label)+'</th>';}).join('')+'</tr></thead><tbody>';
+      gl.forEach(function(g){var GA=g.ages[k];h+='<tr><td>'+kiE(g.group)+'</td><td>'+kiE(g.teacher)+'</td><td class="n">'+GA.kids+'</td><td class="n">'+GA.complete+'</td><td class="n">'+GA.partial+'</td><td class="n">'+GA.none+'</td><td class="n">'+kiPctTxt(kiPct(GA.complete,GA.kids))+'</td>'+A.scopeOrder.map(function(sk){var s=GA.scopes[sk];return '<td class="n">'+kiPctTxt(kiPct(s.one,s.done))+' ('+s.done+')</td>';}).join('')+'</tr>';});
+      h+='</tbody></table>';
+    }
+    A.scopeOrder.forEach(function(sk){
+      var S=A.scopes[sk];
+      h+='<h3>'+kiE(S.label)+' — шалгуур тус бүр</h3><table><thead><tr><th>№</th><th>Шалгуур</th>'+(A.hasLearn?'<th>Суралцахуйн чиглэл</th>':'')+'<th>Тийм</th><th>Үгүй</th><th>Хариулт</th><th>Үнэлээгүй</th><th>Биелэлт</th></tr></thead><tbody>'+
+        S.crit.map(function(cr){var s=cr.stat;return '<tr><td class="n">'+cr.row.no+'</td><td>'+kiE(cr.row.text)+'</td>'+(A.hasLearn?'<td>'+kiE(cr.learn&&cr.learn!=='none'?KI_LEARN_LABEL[cr.learn]:'Холбоогүй')+'</td>':'')+'<td class="n">'+s.one+'</td><td class="n">'+s.zero+'</td><td class="n">'+s.done+'</td><td class="n">'+(s.expected-s.done)+'</td><td class="n">'+kiPctTxt(kiPct(s.one,s.done))+'</td></tr>';}).join('')+'</tbody></table>';
+    });
+  });
+  if(m.filters.gkey&&m.children.length){
+    h+='<h2>Хүүхэд тус бүрийн бөглөлт</h2><table><thead><tr><th>Хүүхэд</th><th>Нас</th><th>Төлөв</th><th>Бөглөсөн</th><th>Тийм</th><th>Үгүй</th><th>Биелэлт</th></tr></thead><tbody>'+
+      m.children.map(function(c){return '<tr><td>'+kiE(c.name)+'</td><td>'+kiE(ktA79AgeLabel(c.ageKey))+'</td><td>'+KI_STATUS[c.status]+'</td><td class="n">'+c.done+' / '+c.total+'</td><td class="n">'+c.one+'</td><td class="n">'+c.zero+'</td><td class="n">'+kiPctTxt(c.pct)+'</td></tr>';}).join('')+'</tbody></table>';
+  }
+  h+='<h2>Тооцооны тайлбар</h2><div class="box">'+kiMethodNotes(m).map(kiE).join('<br>')+'</div>'+
+    '<div style="margin-top:22px">Тайлан гаргасан: __________________________</div></div>';
+  return h;
+}
+function kiPrint(){
+  var m=kiBuild(KI.f);if(!m.kids){toast('Хэвлэх мэдээлэл алга');return;}
+  offPrint(kiPrintHtml(m),'portrait');
+}
+
+/* ---------- Excel (.xlsx) ---------- */
+function kiXlsxNum(p){return p===null?'Мэдээлэлгүй':p;}
+function kiExportXlsx(){
+  if(typeof XLSX==='undefined'||!XLSX.utils||!XLSX.writeFile){toast('Excel сан ачаалагдаагүй байна. Интернэт холболтоо шалгаад дахин оролдоно уу.');return;}
+  var m=kiBuild(KI.f);if(!m.kids){toast('Татах мэдээлэл алга');return;}
+  try{
+    var wb=XLSX.utils.book_new(),dt=m.generated,ds=dt.getFullYear()+'-'+String(dt.getMonth()+1).padStart(2,'0')+'-'+String(dt.getDate()).padStart(2,'0');
+    var info=[['Тайлангийн нэр',kiStageLabel(m.stage)+' үнэлгээний нэгтгэл (А/79)'],['Цэцэрлэг',kiKinder()]];
+    kiFilterSummary(m).forEach(function(x){info.push([x[0],x[1]]);});
+    info.push(['Үүсгэсэн огноо',kiDateTxt(dt)]);
+    info.push([]);info.push(['Тооцооны тайлбар']);
+    kiMethodNotes(m).forEach(function(x){info.push(['',x]);});
+    var warn=kiWarnings(m);if(warn.length){info.push([]);info.push(['Анхааруулга']);warn.forEach(function(x){info.push(['',x]);});}
+    var add=function(name,rows,cols){var ws=XLSX.utils.aoa_to_sheet(rows);ws['!cols']=cols.map(function(w){return {wch:w};});XLSX.utils.book_append_sheet(wb,ws,name);};
+    add('Тайлбар',info,[22,110]);
+    var sum=[['Үзүүлэлт','Утга'],['Нийт хүүхэд',m.kids],['Бүрэн бөглөсөн хүүхэд',m.complete],['Дутуу бөглөсөн хүүхэд',m.partial],['Эхлээгүй хүүхэд',m.none],
+      ['Үнэлгээний хамрагдалт, % (бүрэн ÷ нийт)',kiXlsxNum(m.coverage)],['Тийм хариулт',m.ans.one],['Үгүй хариулт',m.ans.zero],['Тооцоонд орсон хариулт',m.ans.done],['Үнэлээгүй шалгуурын тэмдэглэгээ',m.ans.expected-m.ans.done],['Нийт биелэлт, % (Тийм ÷ (Тийм+Үгүй))',kiXlsxNum(m.pct)]];
+    sum.push([]);sum.push(['Нас','Хүүхэд','Бүрэн','Дутуу','Эхлээгүй','Хамрагдалт, %','Тийм','Үгүй','Хариулт','Биелэлт, %']);
+    m.ageKeys.forEach(function(k){var A=m.ages[k];sum.push([kiAgeLabel(k),A.kids,A.complete,A.partial,A.none,kiXlsxNum(kiPct(A.complete,A.kids)),A.ans.one,A.ans.zero,A.ans.done,kiXlsxNum(kiPct(A.ans.one,A.ans.done))]);});
+    add('Нэгтгэл',sum,[40,12,10,10,10,14,10,10,10,12]);
+    var dom=[['Нас','Чиглэл / ангилал','Төрөл','Тийм','Үгүй','Тооцоонд орсон хариулт','Үнэлээгүй','Биелэлт, %']];
+    m.ageKeys.forEach(function(k){var A=m.ages[k];A.scopeOrder.forEach(function(sk){var s=A.scopes[sk].stat;dom.push([kiAgeLabel(k),A.scopes[sk].label,kiScopeKind(k),s.one,s.zero,s.done,s.expected-s.done,kiXlsxNum(kiPct(s.one,s.done))]);});});
+    add('Чиглэл, ангилал',dom,[22,36,20,9,9,14,11,12]);
+    var ln=[['Нас','Суралцахуйн чиглэл','Холбогдсон шалгуур','Тийм','Үгүй','Тооцоонд орсон хариулт','Үнэлээгүй','Биелэлт, %']];
+    m.ageKeys.forEach(function(k){var A=m.ages[k];if(!A.hasLearn)return;A.learnOrder.forEach(function(lk){var L=A.learn[lk],s=L.stat;ln.push([kiAgeLabel(k),lk==='none'?'Холбоогүй':KI_LEARN_LABEL[lk],L.crit.length,s.one,s.zero,s.done,s.expected-s.done,kiXlsxNum(kiPct(s.one,s.done))]);});});
+    if(ln.length===1)ln.push(['','Суралцахуйн чиглэлийн холбоос тохируулаагүй (3–6 нас)']);
+    add('Суралцахуйн чиглэл',ln,[22,32,16,8,8,14,11,12]);
+    var cr=[['Нас','Чиглэл / ангилал','Суралцахуйн чиглэл','№','Шалгуур','Тийм','Үгүй','Тооцоонд орсон хариулт','Үнэлээгүй','Биелэлт, %']];
+    m.ageKeys.forEach(function(k){var A=m.ages[k];A.scopeOrder.forEach(function(sk){A.scopes[sk].crit.forEach(function(c){var s=c.stat;cr.push([kiAgeLabel(k),A.scopes[sk].label,A.hasLearn?(c.learn&&c.learn!=='none'?KI_LEARN_LABEL[c.learn]:'Холбоогүй'):'—',c.row.no,c.row.text,s.one,s.zero,s.done,s.expected-s.done,kiXlsxNum(kiPct(s.one,s.done))]);});});});
+    add('Шалгуур',cr,[20,30,26,6,80,8,8,14,11,12]);
+    var wk=[['Нас','№','Шалгуур','Ангилал','Тийм','Үгүй','Хариулт','Биелэлт, %','Үгүй тэмдэглэгдсэн хүүхэд']];
+    m.ageKeys.forEach(function(k){(m.weak[k]||[]).forEach(function(c){wk.push([kiAgeLabel(k),c.row.no,c.row.text,c.row.scopeLabel,c.stat.one,c.stat.zero,c.stat.done,kiXlsxNum(kiPct(c.stat.one,c.stat.done)),c.zeroKids.join(', ')]);});});
+    add('Анхаарах шалгуур',wk,[20,6,70,14,8,8,9,11,60]);
+    var cm=[['Нас','Чиглэл / ангилал','Хүүхэд','Харьцуулсан хос','Гараа, %','Үр дүн, %','Өөрчлөлт, нэгж хувь']];
+    m.ageKeys.forEach(function(k){var C=m.cmp.ages[k],A=m.ages[k];if(!C||!C.all.pairs)return;
+      var put=function(lab,s){var r=kiCmpRow(s);cm.push([kiAgeLabel(k),lab,C.kids,r.pairs,kiXlsxNum(r.ip),kiXlsxNum(r.fp),r.diff===null?'—':r.diff]);};
+      put('Бүх шалгуур',C.all);A.scopeOrder.forEach(function(sk){if(C.scopes[sk])put(A.scopes[sk].label,C.scopes[sk]);});
+      if(A.hasLearn)kiLearnKeys().concat(['none']).forEach(function(lk){if(C.learn[lk])put(lk==='none'?'Холбоогүй':KI_LEARN_LABEL[lk],C.learn[lk]);});});
+    if(cm.length===1)cm.push(['','Гарааны болон үр дүнгийн үнэлгээнд хоёуланд нь бөглөсөн шалгуур алга']);
+    add('Гараа-Үр дүн',cm,[20,32,9,15,10,10,18]);
+    var gr=[['Нас','Бүлэг','Багш','Холимог насны бүлэг','Хүүхэд','Бүрэн','Дутуу','Эхлээгүй','Хамрагдалт, %','Чиглэл / ангилал','Тийм','Үгүй','Хариулт','Биелэлт, %']];
+    m.ageKeys.forEach(function(k){var A=m.ages[k];m.groupList.filter(function(g){return g.ages[k];}).forEach(function(g){var GA=g.ages[k];A.scopeOrder.forEach(function(sk){var s=GA.scopes[sk];gr.push([kiAgeLabel(k),g.group,g.teacher,Object.keys(g.ages).length>1?'Тийм':'Үгүй',GA.kids,GA.complete,GA.partial,GA.none,kiXlsxNum(kiPct(GA.complete,GA.kids)),A.scopes[sk].label,s.one,s.zero,s.done,kiXlsxNum(kiPct(s.one,s.done))]);});});});
+    add('Бүлэг',gr,[20,22,22,12,8,8,8,10,12,30,8,8,9,11]);
+    var ch=[['Бүлэг','Багш','Хүүхэд','Нас','Төлөв','Бөглөсөн шалгуур','Нийт шалгуур','Тийм','Үгүй','Биелэлт, %','Үнэлгээний хичээлийн жил']];
+    m.children.forEach(function(c){ch.push([c.group,c.teacher,c.name,ktA79AgeLabel(c.ageKey),KI_STATUS[c.status],c.done,c.total,c.one,c.zero,kiXlsxNum(c.pct),c.year===null?'':(c.year==='none'?'Огноогүй':c.year)]);});
+    add('Хүүхэд',ch,[22,22,24,12,10,14,12,8,8,11,16]);
+    var nm='KinderTrack_'+(m.stage==='final'?'ur_dungiin':'garaany')+'_unelgee_'+ds+(m.filters.gkey&&m.groupList[0]?'_'+m.groupList[0].group.replace(/[\\\/:*?"<>|\s]+/g,'_'):'')+'.xlsx';
+    XLSX.writeFile(wb,nm,{bookType:'xlsx'});
+    toast('Excel файл татагдлаа ✓');
+  }catch(e){console.error(e);toast('Excel үүсгэхэд алдаа: '+(e.message||e));}
 }
 
 </script>
