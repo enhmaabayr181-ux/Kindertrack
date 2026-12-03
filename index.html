@@ -1482,7 +1482,8 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
 .ki-weak__txt{font-size:12px;color:#1f2937;line-height:1.45;min-width:0;overflow-wrap:anywhere}
 .ki-weak__txt small{display:block;font-size:10px;color:#9a3412;margin-top:2px}
 .ki-weak__kids{font-size:11px;color:#475569;margin:5px 0 0 63px;line-height:1.5}
-.ki-tbl--cmp{min-width:420px}
+.ki-tbl--cmp{min-width:0}
+@media(max-width:420px){.ki-tbl--cmp th,.ki-tbl--cmp td{padding:6px 5px;font-size:10.5px}.ki-tbl--cmp .ki-diff{white-space:normal}}
 .ki-dot{display:inline-block;width:9px;height:9px;border-radius:3px;margin-right:6px}
 .ki-diff{font-weight:800}.ki-diff.up{color:#047857}.ki-diff.down{color:#b91c1c}
 .ki-good{background:#ecfdf5;border:1px solid #a7f3d0;color:#065f46;border-radius:12px;padding:9px 11px;font-size:12px;margin-bottom:12px}
@@ -17387,12 +17388,12 @@ function kiWeakHtml(m,k){
 function kiCmpHtml(m,k){
   var C=m.cmp.ages[k];if(!C||!C.all.pairs)return '';
   var A=m.ages[k],rows=[];
-  var push=function(label,s,color){var r=kiCmpRow(s);rows.push('<tr><td><i class="ki-dot" style="background:'+color+'"></i>'+kiE(label)+'</td><td class="n">'+r.pairs+'</td><td class="n">'+kiPctTxt(r.ip)+'</td><td class="n">'+kiPctTxt(r.fp)+'</td><td class="n ki-diff '+(r.diff>0?'up':r.diff<0?'down':'')+'">'+kiDiffTxt(r.diff)+'</td></tr>');};
+  var push=function(label,s,color){var r=kiCmpRow(s);rows.push('<tr><td><i class="ki-dot" style="background:'+color+'"></i>'+kiE(label)+'</td><td class="n">'+r.pairs+'</td><td class="n">'+kiPctTxt(r.ip)+'</td><td class="n">'+kiPctTxt(r.fp)+'</td><td class="n ki-diff '+(r.diff>0?'up':r.diff<0?'down':'')+'">'+(r.diff===null?'—':(r.diff>0?'+':'')+String(r.diff).replace(/\.0$/,''))+'</td></tr>');};
   push('Бүх шалгуур',C.all,'#0d9488');
   A.scopeOrder.forEach(function(sk){if(C.scopes[sk])push(A.scopes[sk].label,C.scopes[sk],kiColor(sk));});
   if(A.hasLearn){kiLearnKeys().concat(['none']).forEach(function(lk){if(C.learn[lk])push(lk==='none'?'Холбоогүй шалгуур':KI_LEARN_LABEL[lk],C.learn[lk],lk==='none'?'#94a3b8':kiLearnColor(lk));});}
   return '<div class="ki-h4">↗ Гарааны → үр дүнгийн харьцуулалт</div><div class="ki-sub">'+C.kids+' хүүхдийн, хоёр үе шатанд хоёуланд нь бөглөсөн '+C.all.pairs+' шалгуурын хосоор тооцов.</div>'+
-    '<div class="ki-tbl-wrap"><table class="ki-tbl ki-tbl--cmp"><thead><tr><th>Чиглэл / ангилал</th><th class="n">Хос</th><th class="n">Гараа</th><th class="n">Үр дүн</th><th class="n">Өөрчлөлт</th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
+    '<div class="ki-tbl-wrap"><table class="ki-tbl ki-tbl--cmp"><thead><tr><th>Чиглэл / ангилал</th><th class="n">Хос</th><th class="n">Гараа</th><th class="n">Үр дүн</th><th class="n">Өөрчлөлт<br><small style="font-weight:600">нэгж хувь</small></th></tr></thead><tbody>'+rows.join('')+'</tbody></table></div>';
 }
 function kiAgeSectionHtml(m,k){
   var A=m.ages[k],kind=kiScopeKind(k);
