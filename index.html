@@ -1544,10 +1544,11 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
 
     <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:16px;margin-bottom:12px;font-size:13px;color:#166534;line-height:1.7;">
       <div style="font-weight:700;margin-bottom:10px;">💳 Багц сонгох</div>
+      <div class="kt-promo-banner" hidden style="background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.5;text-align:center;"><div style="font-weight:800;font-size:14px;">🎄 Шинэ жилийн урамшуулал</div><div>Жилийн багц <s style="opacity:.75">99,900₮</s> → <b style="font-size:16px;color:#fde047">69,000₮</b></div><div style="font-size:11.5px;opacity:.9">1-р сарын 1-ний 23:59 хүртэл</div></div>
       <div style="padding-bottom:8px;border-bottom:1px solid #bbf7d0;margin-bottom:8px;">
         <div style="font-weight:700;">👩‍🏫 Багш (1 хэрэглэгч)</div>
         <div>· Сар бүр: <b>9,900₮</b></div>
-        <div>· Жилээр: <b>99,000₮</b> <span style="color:#16a34a;font-size:12px;">(2 сар хямд)</span></div>
+        <div>· Жилээр: <b><span class="kt-yr">99,900₮</span></b> <span class="kt-yr-note" style="color:#16a34a;font-size:12px;">(2 сар хямд)</span></div>
       </div>
       <div style="font-size:11px;color:#64748b;line-height:1.5;">Арга зүйчид тусдаа төлбөрийн багц харуулахгүй. Эрхийн төрөл бүртгэлээрээ хадгалагдана.</div>
     </div>
@@ -1805,7 +1806,7 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
       <div class="set-section">
         <div class="set-title">Захиалга</div>
         <div class="st-trial"><div class="st-trial__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="st-trial__info"><div class="st-trial__name">Үнэгүй туршилт</div><div class="st-trial__sub">7 хоног үлдсэн</div></div><span class="st-tag--ok">ИДЭВХТЭЙ</span></div>
-        <div class="st-pay" onclick="openModal('modal-payment')"><div class="st-pay__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div class="st-pay__info"><div class="st-pay__name">Бүрэн эрх авах</div><div class="st-pay__sub">Сарын 9,900₮ • Жилийн 99,900₮</div></div><svg class="st-pay__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+        <div class="st-pay" onclick="openModal('modal-payment')"><div class="st-pay__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div class="st-pay__info"><div class="st-pay__name">Бүрэн эрх авах</div><div class="st-pay__sub">Сарын 9,900₮ • Жилийн <span class="kt-yr">99,900₮</span></div></div><svg class="st-pay__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
       </div>
       <div class="set-section">
         <div class="set-title">Апп</div>
@@ -2299,7 +2300,8 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
   <div class="modal-sh">
     <div class="modal-handle"></div>
     <div class="modal-title">💳 Бүрэн эрх авах</div>
-    <div class="modal-sub">Сарын 9,900₮ эсвэл жилийн 99,900₮</div>
+    <div class="modal-sub">Сарын 9,900₮ эсвэл жилийн <span class="kt-yr">99,900₮</span></div>
+    <div class="kt-promo-banner" hidden style="background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.5;text-align:center;"><div style="font-weight:800;font-size:14px;">🎄 Шинэ жилийн урамшуулал</div><div>Жилийн багц <s style="opacity:.75">99,900₮</s> → <b style="font-size:16px;color:#fde047">69,000₮</b></div><div style="font-size:11.5px;opacity:.9">1-р сарын 1-ний 23:59 хүртэл</div></div>
 
     <div style="background:#f8f7f4;border-radius:14px;padding:16px;margin-bottom:16px;font-size:13px;line-height:1.8;">
       <div style="font-weight:700;margin-bottom:8px;">✅ Бүрэн эрхэд орох зүйлс:</div>
@@ -2318,9 +2320,9 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
         <div style="font-size:11px;color:#9ca3af;">сар бүр</div>
       </div>
       <div style="flex:1;border:2px solid #0d9488;border-radius:14px;padding:14px 10px;text-align:center;background:#f0fdfa;position:relative;">
-        <div style="position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#0d9488;color:#fff;font-size:9px;font-weight:800;letter-spacing:.3px;padding:2px 9px;border-radius:999px;white-space:nowrap;">2 САР ҮНЭГҮЙ</div>
+        <div style="position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#0d9488;color:#fff;font-size:9px;font-weight:800;letter-spacing:.3px;padding:2px 9px;border-radius:999px;white-space:nowrap;"><span class="kt-yr-badge">2 САР ҮНЭГҮЙ</span></div>
         <div style="font-size:12px;color:#0f766e;">Жилийн багц</div>
-        <div style="font-weight:800;font-size:20px;color:#0d9488;margin-top:2px;">99,900₮</div>
+        <div style="font-weight:800;font-size:20px;color:#0d9488;margin-top:2px;"><span class="kt-yr">99,900₮</span></div>
         <div style="font-size:11px;color:#14b8a6;">жилд</div>
       </div>
     </div>
@@ -2330,7 +2332,7 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
         <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=qpay://5301485964" style="width:160px;height:160px;border-radius:10px;" onerror="this.style.display='none';document.getElementById('qrFallback').style.display='block'">
         <div id="qrFallback" style="display:none;background:#f3f4f6;border-radius:10px;padding:20px;font-size:12px;color:#6b7280;">QPay апп нээгээд дансруу шилжүүлнэ үү</div>
       </div>
-      <div style="font-size:12px;color:#6b7280;text-align:center;">QPay апп → Scan хийх → 9,900₮ (сар) / 99,900₮ (жил)</div>
+      <div style="font-size:12px;color:#6b7280;text-align:center;">QPay апп → Scan хийх → 9,900₮ (сар) / <span class="kt-yr">99,900₮</span> (жил)</div>
     </div>
 
     <div style="background:#fff;border:2px solid #e5e7eb;border-radius:14px;padding:16px;margin-bottom:16px;font-size:13px;line-height:1.9;">
@@ -2338,7 +2340,7 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
       <div>Банк: <b>Хаан банк</b></div>
       <div>Дансны дугаар: <b>5301485964</b></div>
       <div>Нэр: <b>Баярсайхан Энхмаа</b></div>
-      <div>Дүн: <b>9,900₮</b> (сар) эсвэл <b>99,900₮</b> (жил)</div>
+      <div>Дүн: <b>9,900₮</b> (сар) эсвэл <b><span class="kt-yr">99,900₮</span></b> (жил)</div>
       <div style="margin-top:8px;padding:8px;background:#fef3c7;border-radius:8px;color:#92400e;">
         ⚠️ Утга хэсэгт имэйл хаягаа бичнэ үү
       </div>
@@ -16897,6 +16899,26 @@ async function ktOpenSurveyInbox(page){
       '<div style="display:flex;gap:8px;"><button class="ks-btn ks-btn--secondary" type="button" onclick="ktOpenSurveyInbox('+(p-1)+')" '+(p===0?'disabled':'')+'>← Өмнөх</button><button class="ks-btn ks-btn--secondary" type="button" onclick="ktOpenSurveyInbox('+p+')">↻ Шинэчлэх</button><button class="ks-btn ks-btn--secondary" type="button" onclick="ktOpenSurveyInbox('+(p+1)+')" '+((total!==null?(p+1)*30>=total:rows.length<30)?'disabled':'')+'>Дараах →</button></div>';
   }catch(e){if(String(ktUid)===uid&&token===KT_SURVEY_ADMIN.token)w.innerHTML='<p role="alert">Саналуудыг уншиж чадсангүй. Нэвтрэлт, холболтоо шалгаад дахин оролдоно уу.</p><button type="button" class="ks-btn ks-btn--secondary" onclick="ktOpenSurveyInbox('+p+')">Дахин оролдох</button>';}
 }
+
+
+/* ===== Шинэ жилийн урамшуулал: жилийн багц 69,000₮ (2027-01-01 23:59 Улаанбаатар хүртэл) =====
+   Хугацаа дуусахад апп өөрөө 99,900₮ руу буцна. Үнэ/хугацааг зөвхөн энд өөрчилнө. */
+var KT_PROMO={yearPrice:'69,000₮',yearRegular:'99,900₮',endsAt:'2027-01-02T00:00:00+08:00',badge:'🎄 ШИНЭ ЖИЛ',note:'(урамшуулал · 1/1 хүртэл)'};
+function ktPromoActive(){try{return Date.now()<new Date(KT_PROMO.endsAt).getTime();}catch(e){return false;}}
+function ktApplyPromo(){
+  var on=ktPromoActive();
+  document.querySelectorAll('.kt-yr').forEach(function(el){
+    el.innerHTML=on?'<s style="opacity:.55;font-weight:600">'+KT_PROMO.yearRegular+'</s> '+KT_PROMO.yearPrice:KT_PROMO.yearRegular;
+  });
+  document.querySelectorAll('.kt-yr-badge').forEach(function(el){el.textContent=on?KT_PROMO.badge:'2 САР ҮНЭГҮЙ';});
+  document.querySelectorAll('.kt-yr-note').forEach(function(el){el.textContent=on?KT_PROMO.note:'(2 сар хямд)';});
+  document.querySelectorAll('.kt-promo-banner').forEach(function(el){el.hidden=!on;});
+}
+(function(){
+  var _om=openModal;openModal=function(id){if(id==='modal-payment'){try{ktApplyPromo();}catch(e){}}return _om.apply(this,arguments);};
+  var _ss=showScreen;showScreen=function(id){if(id==='code'){try{ktApplyPromo();}catch(e){}}return _ss.apply(this,arguments);};
+  try{ktApplyPromo();}catch(e){}
+})();
 
 </script>
 </body>
