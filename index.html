@@ -328,7 +328,7 @@ body{font-family:var(--font-ui);background:var(--bg);color:var(--ink-900);min-he
 /* focus-visible (keyboard) */
 #scr-app .nav-item:focus-visible,.ks-btn:focus-visible,.ks-input:focus-visible{outline:none;box-shadow:0 0 0 3px var(--teal-100);}
 /* subtle page entrance */
-.page.active{animation:kt-pagein 180ms ease both;}
+.page.active{animation:kt-pagein 180ms ease backwards;}
 @keyframes kt-pagein{from{opacity:.96;transform:translateY(3px);}to{opacity:1;transform:translateY(0);}}
 /* desktop / tablet: center the app shell */
 @media (min-width:700px){#scr-app{max-width:var(--maxw);margin:0 auto;box-shadow:0 0 0 1px var(--line),0 12px 48px rgba(16,24,40,.08);}}
@@ -8481,16 +8481,17 @@ function renderNewObsPage(){
        '<div style="width:34px;height:34px;border-radius:50%;background:'+BGS[idx%BGS.length]+';display:flex;align-items:center;justify-content:center;font-size:17px;flex-shrink:0;">'+child.emoji+'</div>'+
        '<div style="flex:1;min-width:0;"><div style="font-weight:800;font-size:15px;color:#1f2937;">Шинэ ажиглалт</div>'+
        '<div style="font-size:11px;color:#9ca3af;">'+ktEsc(child.name)+' • <span id="nobsDraftBadge" style="color:#0d9488;font-weight:700;"></span></div></div>'+
+       '<button type="button" onclick="saveNewObs()" style="flex-shrink:0;border:none;border-radius:12px;background:#0d9488;color:#fff;font-family:inherit;font-size:13px;font-weight:800;min-height:40px;padding:0 14px;cursor:pointer;">Хадгалах</button>'+
      '</div>'+
    '</div>'+
-   '<div style="padding:14px 16px 120px;max-width:820px;margin:0 auto;">'+
+   '<div style="padding:14px 16px calc(110px + var(--kt-nav-h,0px));max-width:820px;margin:0 auto;">'+
 
      '<div style="'+card+'"><div style="'+lbl+'">1. Хүүхэд ба хугацаа</div>'+
        '<div id="nobsChildChips" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;"></div>'+
        '<div style="font-size:11px;color:#9ca3af;margin:4px 0 12px;">Олон хүүхэд сонгвол тус бүрд ажиглалт хадгалагдана.</div>'+
        '<div style="display:flex;gap:10px;">'+
-         '<div style="flex:1;"><label class="f-label" for="nobsDate">Огноо</label><input class="f-input" type="date" id="nobsDate" value="'+NOBS.date+'" onchange="nobsSetField(\'date\',this.value)"></div>'+
-         '<div style="flex:1;"><label class="f-label" for="nobsTime">Цаг</label><input class="f-input" type="time" id="nobsTime" value="'+NOBS.time+'" onchange="nobsSetField(\'time\',this.value)"></div>'+
+         '<div style="flex:1;min-width:0;"><label class="f-label" for="nobsDate">Огноо</label><input class="f-input" style="width:100%;min-width:0;box-sizing:border-box;" type="date" id="nobsDate" value="'+NOBS.date+'" onchange="nobsSetField(\'date\',this.value)"></div>'+
+         '<div style="flex:1;min-width:0;"><label class="f-label" for="nobsTime">Цаг</label><input class="f-input" style="width:100%;min-width:0;box-sizing:border-box;" type="time" id="nobsTime" value="'+NOBS.time+'" onchange="nobsSetField(\'time\',this.value)"></div>'+
        '</div>'+
      '</div>'+
 
@@ -8534,7 +8535,7 @@ function renderNewObsPage(){
      '<div style="'+card+'"><div style="'+lbl+'">7. Эцэг эхэд хуваалцах</div><div id="nobsShareWrap"></div></div>'+
 
    '</div>'+
-   '<div style="position:fixed;left:0;right:0;bottom:0;z-index:95;max-width:var(--maxw);margin:0 auto;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #eef0f2;padding:10px 16px calc(10px + var(--safe-bottom, 0px));">'+
+   '<div class="kt-dock" style="position:fixed;left:0;right:0;bottom:var(--kt-nav-h,0px);z-index:95;max-width:var(--maxw);margin:0 auto;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #eef0f2;padding:10px 16px calc(10px + var(--kt-dock-safe, var(--safe-bottom, 0px)));">'+
      '<button id="nobsSaveBtn" onclick="saveNewObs()" style="width:100%;min-height:50px;border:none;border-radius:14px;background:#0d9488;color:#fff;font-family:inherit;font-size:15px;font-weight:800;cursor:pointer;">Хадгалах</button>'+
    '</div>';
   nobsRenderChildChips();nobsRenderDomains();nobsRenderTypes();nobsRenderEmotions();
@@ -9455,8 +9456,8 @@ function renderAIPage(){
        [['home','Нүүр'],['hist','Түүх']].map(function(t){var on=AI.tab===t[0];
          return '<button onclick="aiSetTab(\''+t[0]+'\')" style="flex:1;min-height:40px;border:none;border-radius:13px;font-family:inherit;font-size:12.5px;font-weight:700;cursor:pointer;background:'+(on?'#0d9488':'#f1f5f9')+';color:'+(on?'#fff':'#64748b')+';">'+t[1]+'</button>';}).join('')+'</div>':'')+
    '</div>'+
-   '<div style="padding:16px 16px '+(isChat?'104px':'110px')+';max-width:900px;margin:0 auto;">'+body+'</div>'+
-   (isChat?'<div style="position:fixed;left:0;right:0;bottom:0;z-index:95;max-width:var(--maxw);margin:0 auto;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #eef0f2;padding:9px 14px calc(9px + var(--safe-bottom, 0px));">'+
+   '<div style="padding:16px 16px calc('+(isChat?'104px':'110px')+' + var(--kt-nav-h,0px));max-width:900px;margin:0 auto;">'+body+'</div>'+
+   (isChat?'<div class="kt-dock" style="position:fixed;left:0;right:0;bottom:var(--kt-nav-h,0px);z-index:95;max-width:var(--maxw);margin:0 auto;background:rgba(255,255,255,.96);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-top:1px solid #eef0f2;padding:9px 14px calc(9px + var(--kt-dock-safe, var(--safe-bottom, 0px)));">'+
      '<div style="display:flex;gap:8px;align-items:flex-end;">'+
        '<textarea id="aiInput" rows="1" placeholder="Асуултаа бичнэ үү..." aria-label="AI-д бичих" oninput="aiGrow(this)" onkeydown="aiKey(event)" style="flex:1;resize:none;max-height:110px;border:1.5px solid #eceef0;border-radius:16px;padding:11px 14px;font-family:inherit;font-size:13.5px;line-height:1.45;box-sizing:border-box;"></textarea>'+
        '<button onclick="aiChatSend()" aria-label="Илгээх" '+(AI.busy?'disabled':'')+' style="width:46px;height:46px;border-radius:16px;border:none;background:'+(AI.busy?'#cbd5e1':'linear-gradient(135deg,#0d9488,#8b5cf6)')+';color:#fff;font-size:17px;cursor:pointer;flex-shrink:0;">➤</button>'+
@@ -17689,6 +17690,26 @@ function ktApplyPromo(){
   var _om=openModal;openModal=function(id){if(id==='modal-payment'){try{ktApplyPromo();}catch(e){}}return _om.apply(this,arguments);};
   var _ss=showScreen;showScreen=function(id){if(id==='code'){try{ktApplyPromo();}catch(e){}}return _ss.apply(this,arguments);};
   try{ktApplyPromo();}catch(e){}
+})();
+
+
+/* ===== Доод тогтмол мөрүүдийг (kt-dock) доод цэсний дээр байрлуулах ===== */
+function ktSyncNavH(){
+  try{
+    var n=document.querySelector('.bottom-nav');
+    var vis=n&&getComputedStyle(n).display!=='none'&&n.getBoundingClientRect().height>0&&n.getBoundingClientRect().top<innerHeight;
+    var h=vis?Math.round(n.getBoundingClientRect().height):0;
+    var r=document.documentElement.style;
+    r.setProperty('--kt-nav-h',h+'px');
+    if(h>0)r.setProperty('--kt-dock-safe','0px');else r.removeProperty('--kt-dock-safe');
+  }catch(e){}
+}
+(function(){
+  var _gp=goPage;goPage=function(){var res=_gp.apply(this,arguments);ktSyncNavH();setTimeout(ktSyncNavH,60);setTimeout(ktSyncNavH,260);return res;};
+  var _ss=showScreen;showScreen=function(){var res=_ss.apply(this,arguments);setTimeout(ktSyncNavH,60);return res;};
+  window.addEventListener('resize',ktSyncNavH);
+  window.addEventListener('orientationchange',function(){setTimeout(ktSyncNavH,200);});
+  ktSyncNavH();setTimeout(ktSyncNavH,500);
 })();
 
 </script>
