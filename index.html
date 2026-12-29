@@ -1544,11 +1544,11 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
 
     <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:16px;margin-bottom:12px;font-size:13px;color:#166534;line-height:1.7;">
       <div style="font-weight:700;margin-bottom:10px;">💳 Багц сонгох</div>
-      <div class="kt-promo-banner" hidden style="background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.5;text-align:center;"><div style="font-weight:800;font-size:14px;">🎄 Шинэ жилийн урамшуулал</div><div>1 жилийн бүрэн эрх <s class="kt-promo-regular" style="opacity:.75">99,900₮</s> → <b class="kt-promo-price" style="font-size:16px;color:#fde047">50,000₮</b></div><div class="kt-promo-deadline" style="font-size:11.5px;opacity:.9">12-р сарын 31-ний 23:59 хүртэл (УБ цаг)</div></div>
+      <div class="kt-school-year-offer" hidden style="background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border-radius:14px;padding:15px 14px;margin-bottom:12px;font-size:13px;line-height:1.5;text-align:center;"><div style="font-weight:800;font-size:14px;">2026–2027 ХИЧЭЭЛИЙН ЖИЛИЙН БАГЦ</div><div style="font-weight:800;font-size:24px;color:#fde047;margin:5px 0;"><span class="kt-school-year-price">49,900₮</span></div><div style="font-weight:700;">Нэг удаа төлөөд бүх боломжийг ашиглана</div><div class="kt-school-year-deadline" style="font-size:12px;opacity:.95">2027.06.01-ний өдрийг дуустал (УБ цаг)</div></div>
       <div style="padding-bottom:8px;border-bottom:1px solid #bbf7d0;margin-bottom:8px;">
         <div style="font-weight:700;">👩‍🏫 Багш (1 хэрэглэгч)</div>
         <div>· Сар бүр: <b>9,900₮</b></div>
-        <div>· Жилээр: <b><span class="kt-yr">99,900₮</span></b> <span class="kt-yr-note" style="color:#16a34a;font-size:12px;">(2 сар хямд)</span></div>
+        <div>· Жилээр: <b>99,900₮</b> <span style="color:#16a34a;font-size:12px;">(2 сар хямд)</span></div>
       </div>
       <div style="font-size:11px;color:#64748b;line-height:1.5;">Арга зүйчид тусдаа төлбөрийн багц харуулахгүй. Эрхийн төрөл бүртгэлээрээ хадгалагдана.</div>
     </div>
@@ -1806,7 +1806,7 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
       <div class="set-section">
         <div class="set-title">Захиалга</div>
         <div class="st-trial"><div class="st-trial__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></div><div class="st-trial__info"><div class="st-trial__name">Үнэгүй туршилт</div><div class="st-trial__sub">7 хоног үлдсэн</div></div><span class="st-tag--ok">ИДЭВХТЭЙ</span></div>
-        <div class="st-pay" onclick="openModal('modal-payment')"><div class="st-pay__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div class="st-pay__info"><div class="st-pay__name">Бүрэн эрх авах</div><div class="st-pay__sub">Сарын 9,900₮ • Жилийн <span class="kt-yr">99,900₮</span></div></div><svg class="st-pay__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
+        <div class="st-pay" onclick="openModal('modal-payment')"><div class="st-pay__ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="5" width="20" height="14" rx="2"/><line x1="2" y1="10" x2="22" y2="10"/></svg></div><div class="st-pay__info"><div class="st-pay__name">Бүрэн эрх авах</div><div class="st-pay__sub"><span class="kt-school-year-offer" hidden>Хичээлийн жил <b class="kt-school-year-price">49,900₮</b> • </span>Сарын 9,900₮ • Жилийн 99,900₮</div></div><svg class="st-pay__chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></div>
       </div>
       <div class="set-section">
         <div class="set-title">Апп</div>
@@ -2300,8 +2300,8 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
   <div class="modal-sh">
     <div class="modal-handle"></div>
     <div class="modal-title">💳 Бүрэн эрх авах</div>
-    <div class="modal-sub">Сарын 9,900₮ эсвэл жилийн <span class="kt-yr">99,900₮</span></div>
-    <div class="kt-promo-banner" hidden style="background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.5;text-align:center;"><div style="font-weight:800;font-size:14px;">🎄 Шинэ жилийн урамшуулал</div><div>1 жилийн бүрэн эрх <s class="kt-promo-regular" style="opacity:.75">99,900₮</s> → <b class="kt-promo-price" style="font-size:16px;color:#fde047">50,000₮</b></div><div class="kt-promo-deadline" style="font-size:11.5px;opacity:.9">12-р сарын 31-ний 23:59 хүртэл (УБ цаг)</div></div>
+    <div class="modal-sub">Өөрт тохирох багцаа сонгоно уу.</div>
+    <div class="kt-school-year-offer" hidden style="background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border-radius:14px;padding:15px 14px;margin-bottom:12px;font-size:13px;line-height:1.5;text-align:center;"><div style="font-weight:800;font-size:14px;">2026–2027 ХИЧЭЭЛИЙН ЖИЛИЙН БАГЦ</div><div style="font-weight:800;font-size:24px;color:#fde047;margin:5px 0;"><span class="kt-school-year-price">49,900₮</span></div><div style="font-weight:700;">Нэг удаа төлөөд бүх боломжийг ашиглана</div><div class="kt-school-year-deadline" style="font-size:12px;opacity:.95">2027.06.01-ний өдрийг дуустал (УБ цаг)</div></div>
 
     <div style="background:#f8f7f4;border-radius:14px;padding:16px;margin-bottom:16px;font-size:13px;line-height:1.8;">
       <div style="font-weight:700;margin-bottom:8px;">✅ Бүрэн эрхэд орох зүйлс:</div>
@@ -2320,9 +2320,9 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
         <div style="font-size:11px;color:#9ca3af;">сар бүр</div>
       </div>
       <div style="flex:1;border:2px solid #0d9488;border-radius:14px;padding:14px 10px;text-align:center;background:#f0fdfa;position:relative;">
-        <div style="position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#0d9488;color:#fff;font-size:9px;font-weight:800;letter-spacing:.3px;padding:2px 9px;border-radius:999px;white-space:nowrap;"><span class="kt-yr-badge">2 САР ҮНЭГҮЙ</span></div>
+        <div style="position:absolute;top:-9px;left:50%;transform:translateX(-50%);background:#0d9488;color:#fff;font-size:9px;font-weight:800;letter-spacing:.3px;padding:2px 9px;border-radius:999px;white-space:nowrap;"><span>2 САР ҮНЭГҮЙ</span></div>
         <div style="font-size:12px;color:#0f766e;">Жилийн багц</div>
-        <div style="font-weight:800;font-size:20px;color:#0d9488;margin-top:2px;"><span class="kt-yr">99,900₮</span></div>
+        <div style="font-weight:800;font-size:20px;color:#0d9488;margin-top:2px;">99,900₮</div>
         <div style="font-size:11px;color:#14b8a6;">жилд</div>
       </div>
     </div>
@@ -2332,7 +2332,7 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
         <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=qpay://5301485964" style="width:160px;height:160px;border-radius:10px;" onerror="this.style.display='none';document.getElementById('qrFallback').style.display='block'">
         <div id="qrFallback" style="display:none;background:#f3f4f6;border-radius:10px;padding:20px;font-size:12px;color:#6b7280;">QPay апп нээгээд дансруу шилжүүлнэ үү</div>
       </div>
-      <div style="font-size:12px;color:#6b7280;text-align:center;">QPay апп → Scan хийх → 9,900₮ (сар) / <span class="kt-yr">99,900₮</span> (жил)</div>
+      <div style="font-size:12px;color:#6b7280;text-align:center;">QPay апп → Уншуулах → <span class="kt-school-year-offer" hidden><b class="kt-school-year-price">49,900₮</b> (хичээлийн жил) / </span>9,900₮ (сар) / 99,900₮ (жил)</div>
     </div>
 
     <div style="background:#fff;border:2px solid #e5e7eb;border-radius:14px;padding:16px;margin-bottom:16px;font-size:13px;line-height:1.9;">
@@ -2340,7 +2340,7 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
       <div>Банк: <b>Хаан банк</b></div>
       <div>Дансны дугаар: <b>5301485964</b></div>
       <div>Нэр: <b>Баярсайхан Энхмаа</b></div>
-      <div>Дүн: <b>9,900₮</b> (сар) эсвэл <b><span class="kt-yr">99,900₮</span></b> (жил)</div>
+      <div>Дүн: <span class="kt-school-year-offer" hidden><b class="kt-school-year-price">49,900₮</b> (хичээлийн жил) / </span><b>9,900₮</b> (сар) / <b>99,900₮</b> (жил)</div>
       <div style="margin-top:8px;padding:8px;background:#fef3c7;border-radius:8px;color:#92400e;">
         ⚠️ Утга хэсэгт имэйл хаягаа бичнэ үү
       </div>
@@ -2465,10 +2465,29 @@ function ktApplyOwnerUI(){
   });
 }
 var ownerUsers=[];
+var KT_SCHOOL_YEAR={plan:'school_year',price:'49,900₮',endAt:'2027-06-02T00:00:00+08:00',lastDay:'2027.06.01',deadline:'2027.06.01-ний өдрийг дуустал (УБ цаг)'};
+function ktSchoolYearAvailable(){return Date.now()<new Date(KT_SCHOOL_YEAR.endAt).getTime();}
+function ktPaidActive(until,plan,day){
+  if(!until)return false;
+  var end=new Date(until);
+  if(plan===KT_SCHOOL_YEAR.plan)return Date.now()<end.getTime();
+  var d=day||new Date();if(!day)d.setHours(0,0,0,0);
+  return end>=d;
+}
+function ktPaidDateLabel(until,plan){
+  if(until&&plan===KT_SCHOOL_YEAR.plan){
+    var t=new Date(until).getTime();
+    if(Number.isFinite(t))return new Date(t+8*3600000-1).toISOString().slice(0,10).replace(/-/g,'.');
+  }
+  return until||'';
+}
+function ktPlanLabel(plan){
+  return plan===KT_SCHOOL_YEAR.plan?'Хичээлийн жилийн багц':plan==='year'?'Жилийн багц':plan==='month'?'Сарын багц':plan==='kinder_member'?'Багийн гишүүн':'Төлбөртэй';
+}
 function ktAddMonths(m){var d=new Date();d.setMonth(d.getMonth()+m);return getLocalDateKey(d);}
 function ownerStatus(p){
   var t=new Date();t.setHours(0,0,0,0);
-  if(p.paid_until&&new Date(p.paid_until)>=t)return {t:'✓ Төлбөртэй · '+p.paid_until,c:'#16a34a',bg:'#f0fdf4'};
+  if(ktPaidActive(p.paid_until,p.plan,t))return {t:'✓ '+ktPlanLabel(p.plan)+' · '+ktPaidDateLabel(p.paid_until,p.plan),c:'#16a34a',bg:'#f0fdf4'};
   if(p.trial_end&&new Date(p.trial_end)>=t)return {t:'⏳ Туршилт · '+p.trial_end,c:'#b45309',bg:'#fffbeb'};
   return {t:'✕ Дууссан',c:'#dc2626',bg:'#fef2f2'};
 }
@@ -2491,7 +2510,7 @@ function ownerSummaryHtml(){
   var methodologists=ownerUsers.filter(function(u){return (u.role||(!u.team_code?'teacher':'methodologist'))==='methodologist';}).length;
   var active=ownerUsers.filter(function(u){
     var t=new Date();t.setHours(0,0,0,0);
-    return (u.paid_until&&new Date(u.paid_until)>=t)||(u.trial_end&&new Date(u.trial_end)>=t);
+    return ktPaidActive(u.paid_until,u.plan,t)||(u.trial_end&&new Date(u.trial_end)>=t);
   }).length;
   return '<div class="owner-role-summary"><div><b>'+ownerUsers.length+'</b><span>Нийт хэрэглэгч</span></div><div><b>'+teachers+'</b><span>👩‍🏫 Багш</span></div><div><b>'+methodologists+'</b><span>🧭 Арга зүйч</span></div><div><b>'+active+'</b><span>Идэвхтэй</span></div></div>';
 }
@@ -2521,6 +2540,13 @@ function renderOwnerList(){
       btns.appendChild(btn);
     });
     card.appendChild(btns);
+    if(ktSchoolYearAvailable()){
+      var schoolBtn=document.createElement('button');
+      schoolBtn.textContent=KT_SCHOOL_YEAR.price+' · '+KT_SCHOOL_YEAR.lastDay+' хүртэл идэвхжүүлэх';
+      schoolBtn.style.cssText='width:100%;border:none;background:#0f766e;color:#fff;border-radius:8px;padding:10px 8px;margin-top:6px;font-family:inherit;font-size:12px;font-weight:800;';
+      schoolBtn.onclick=(function(uid){return function(){ownerActivateSchoolYear(uid);};})(u.id);
+      card.appendChild(schoolBtn);
+    }
     var roleRow=document.createElement('div');roleRow.style.cssText='display:flex;gap:6px;margin-top:7px;align-items:center;';
     var rs=document.createElement('select');rs.style.cssText='flex:1;border:1px solid #dbe3ea;background:#fff;border-radius:8px;padding:8px;font-family:inherit;font-size:11px;color:#334155;';
     [['teacher','👩‍🏫 Бүлгийн багш'],['methodologist','🧭 Арга зүйч'],['assistant_teacher','🤝 Багшийн туслах']].forEach(function(x){var o=document.createElement('option');o.value=x[0];o.textContent=x[1];if(role===x[0])o.selected=true;rs.appendChild(o);});
@@ -2547,6 +2573,28 @@ async function ownerActivate(id,plan,months){
   toast('Идэвхжлээ ✓ ('+until+')');
   ownerUsers.forEach(function(u){if(u.id===id){u.paid_until=until;u.plan=plan;}});
   renderOwnerList();
+}
+
+async function ownerActivateSchoolYear(id){
+  if(!ktIsOwner()||!ktUid){toast('Зөвшөөрөлгүй');return;}
+  if(!ktSchoolYearAvailable()){toast('Хичээлийн жилийн багцын хугацаа дууссан');return;}
+  if(!confirm('Баримтыг шалгасан уу? '+KT_SCHOOL_YEAR.price+'-ийн бүрэн эрхийг '+KT_SCHOOL_YEAR.lastDay+'-ний өдрийг дуустал идэвхжүүлэх үү?'))return;
+  try{
+    var auth=await ktSB.auth.getUser();
+    if(auth.error||!auth.data||!auth.data.user||auth.data.user.email!==KT_OWNER||auth.data.user.id!==ktUid){toast('Админы нэвтрэлтийг баталгаажуулна уу');return;}
+    var current=await ktSB.from('profiles').select('id,paid_until,plan').eq('id',id).maybeSingle();
+    if(current.error||!current.data){toast('Хэрэглэгчийн одоогийн эрхийг уншиж чадсангүй');return;}
+    var target=KT_SCHOOL_YEAR.endAt;
+    if(current.data.paid_until&&new Date(current.data.paid_until)>=new Date(target)){toast('Одоогийн эрх ижил эсвэл илүү урт хугацаатай. Өөрчлөөгүй.');return;}
+    var query=ktSB.from('profiles').update({paid_until:target,plan:KT_SCHOOL_YEAR.plan}).eq('id',id);
+    query=current.data.paid_until==null?query.is('paid_until',null):query.eq('paid_until',current.data.paid_until);
+    var r=await query.select('id,paid_until,plan').maybeSingle();
+    if(r.error){toast('Алдаа: '+r.error.message);return;}
+    if(!r.data||r.data.plan!==KT_SCHOOL_YEAR.plan||new Date(r.data.paid_until).getTime()!==new Date(target).getTime()){toast('Эрх баталгаажаагүй. Жагсаалтаа шинэчлээд шалгана уу.');return;}
+    ownerUsers.forEach(function(u){if(u.id===id){u.paid_until=r.data.paid_until;u.plan=r.data.plan;}});
+    toast('Идэвхжлээ ✓ '+KT_SCHOOL_YEAR.lastDay+'-ний өдрийг дуустал');
+    renderOwnerList();
+  }catch(e){toast('Идэвхжүүлэхэд алдаа гарлаа. Дахин шалгана уу.');}
 }
 
 async function ownerChangeRole(id,newRole){
@@ -2851,12 +2899,12 @@ function renderTeam(list){
     if(trial)trial.setHours(0,0,0,0);
 
     // Хэрэглэгч төлбөртэй ЭСВЭЛ туршилтын хугацаа хүчинтэй бол идэвхтэй.
-    var paidOk=!!(paid&&paid>=today);
+    var paidOk=m.plan===KT_SCHOOL_YEAR.plan?ktPaidActive(m.paid_until,m.plan,today):!!(paid&&paid>=today);
     var trialOk=!!(trial&&trial>=today);
     var ok=paidOk||trialOk;
 
     var statusText='✕ Хугацаа дууссан';
-    if(paidOk)statusText='✓ Төлбөртэй · '+m.paid_until;
+    if(paidOk)statusText='✓ '+ktPlanLabel(m.plan)+' · '+ktPaidDateLabel(m.paid_until,m.plan);
     else if(trialOk)statusText='⏳ Туршилт · '+m.trial_end;
 
     var row=document.createElement('div');
@@ -5022,13 +5070,13 @@ function enterApp(){
   // Идэвхжүүлэгдээгүй бол код хуудас руу
   if(!DB.user.activated){showScreen('code');return;}
   var now=new Date();now.setHours(0,0,0,0);
-  var paidOk=DB.user.paidUntil&&new Date(DB.user.paidUntil)>=now;
+  var paidOk=ktPaidActive(DB.user.paidUntil,DB.user.plan,now);
   var trialOk=DB.user.trialEnd&&new Date(DB.user.trialEnd)>=now;
   if(!paidOk&&!trialOk){showScreen('code');return;}
   var badge=$('trialBadge');
   if(badge){
     if(paidOk){
-      var pl=DB.user.plan==='year'?'Жилийн багц':(DB.user.plan==='kinder_member'?'Багийн гишүүн':'Төлбөртэй');
+      var pl=ktPlanLabel(DB.user.plan);
       badge.textContent='✓ '+pl;badge.style.background='#dcfce7';badge.style.color='#166534';
     }else{
       var end=new Date(DB.user.trialEnd);var daysLeft=Math.ceil((end-now)/86400000);
@@ -5038,6 +5086,9 @@ function enterApp(){
       else{badge.style.background='';badge.style.color='';}
     }
   }
+  var subName=document.querySelector('.st-trial__name'),subDetail=document.querySelector('.st-trial__sub');
+  if(subName)subName.textContent=paidOk?ktPlanLabel(DB.user.plan):'Үнэгүй туршилт';
+  if(subDetail)subDetail.textContent=paidOk?('Хүчинтэй: '+ktPaidDateLabel(DB.user.paidUntil,DB.user.plan)):Math.max(0,Math.ceil((new Date(DB.user.trialEnd)-now)/86400000))+' хоног үлдсэн';
   $('dashSub').textContent=DB.user.kinder||'Цэцэрлэг';
   $('userAvatar').textContent=DB.user.name?DB.user.name[0]:'Б';
   $('setName').textContent=DB.user.name;$('setEmail').textContent=DB.user.email;$('setKinder').textContent=DB.user.kinder;
@@ -6264,7 +6315,7 @@ function ownerRpStatus(u){
   var trial=u.trial_end?new Date(u.trial_end):null;
   if(paid)paid.setHours(0,0,0,0);
   if(trial)trial.setHours(0,0,0,0);
-  if(paid&&paid>=now)return {t:'Төлбөртэй',c:'ok'};
+  if(u.plan===KT_SCHOOL_YEAR.plan?ktPaidActive(u.paid_until,u.plan,now):(paid&&paid>=now))return {t:'Төлбөртэй',c:'ok'};
   if(trial&&trial>=now)return {t:'Туршилт',c:'trial'};
   return {t:'Хугацаа дууссан',c:'expired'};
 }
@@ -16902,32 +16953,31 @@ async function ktOpenSurveyInbox(page){
 }
 
 
-/* ===== Шинэ жилийн урамшуулал: 1 жилийн бүрэн эрх 50,000₮ (2026-12-31-ний өдрийг дуустал, Улаанбаатар) =====
-   Хугацаа дуусахад апп өөрөө 99,900₮ руу буцна. Үнэ/хугацааг зөвхөн энд өөрчилнө. */
-var KT_PROMO={yearPrice:'50,000₮',yearRegular:'99,900₮',endsAt:'2027-01-01T00:00:00+08:00',deadline:'12-р сарын 31-ний 23:59 хүртэл (УБ цаг)',badge:'🎄 ШИНЭ ЖИЛ',note:'(12/31 хүртэл · 49,900₮ хямд)'};
-function ktPromoActive(){try{return Date.now()<new Date(KT_PROMO.endsAt).getTime();}catch(e){return false;}}
-function ktApplyPromo(){
-  var on=ktPromoActive();
-  document.querySelectorAll('.kt-yr').forEach(function(el){
-    el.innerHTML=on?'<s style="opacity:.55;font-weight:600">'+KT_PROMO.yearRegular+'</s> '+KT_PROMO.yearPrice:KT_PROMO.yearRegular;
-  });
-  document.querySelectorAll('.kt-yr-badge').forEach(function(el){el.textContent=on?KT_PROMO.badge:'2 САР ҮНЭГҮЙ';});
-  document.querySelectorAll('.kt-yr-note').forEach(function(el){el.textContent=on?KT_PROMO.note:'(2 сар хямд)';});
-  document.querySelectorAll('.kt-promo-regular').forEach(function(el){el.textContent=KT_PROMO.yearRegular;});
-  document.querySelectorAll('.kt-promo-price').forEach(function(el){el.textContent=KT_PROMO.yearPrice;});
-  document.querySelectorAll('.kt-promo-deadline').forEach(function(el){el.textContent=KT_PROMO.deadline;});
-  document.querySelectorAll('.kt-promo-banner').forEach(function(el){el.hidden=!on;});
+/* ===== Хичээлийн жилийн багц: үндсэн сарын болон жилийн үнээс тусдаа ===== */
+function ktApplySchoolYearOffer(){
+  var on=ktSchoolYearAvailable();
+  document.querySelectorAll('.kt-school-year-price').forEach(function(el){el.textContent=KT_SCHOOL_YEAR.price;});
+  document.querySelectorAll('.kt-school-year-deadline').forEach(function(el){el.textContent=KT_SCHOOL_YEAR.deadline;});
+  document.querySelectorAll('.kt-school-year-offer').forEach(function(el){el.hidden=!on;});
 }
 (function(){
-  var _om=openModal;openModal=function(id){if(id==='modal-payment'){try{ktApplyPromo();}catch(e){}}return _om.apply(this,arguments);};
-  var _ss=showScreen;showScreen=function(id){if(id==='code'){try{ktApplyPromo();}catch(e){}}return _ss.apply(this,arguments);};
-  try{ktApplyPromo();}catch(e){}
-  function schedulePromoExpiry(){
-    var remaining=new Date(KT_PROMO.endsAt).getTime()-Date.now();
-    if(remaining>0)setTimeout(function(){ktApplyPromo();schedulePromoExpiry();},Math.min(remaining,2147483647));
+  var _om=openModal;openModal=function(id){if(id==='modal-payment'){try{ktApplySchoolYearOffer();}catch(e){}}return _om.apply(this,arguments);};
+  var _ss=showScreen;showScreen=function(id){if(id==='code'||id==='app'){try{ktApplySchoolYearOffer();}catch(e){}}return _ss.apply(this,arguments);};
+  function refreshSchoolOffer(){
+    ktApplySchoolYearOffer();
+    var u=DB&&DB.user,app=$('scr-app');
+    if(u&&u.plan===KT_SCHOOL_YEAR.plan&&app&&app.classList.contains('active')&&!ktPaidActive(u.paidUntil,u.plan)){
+      var day=new Date();day.setHours(0,0,0,0);
+      if(!u.trialEnd||new Date(u.trialEnd)<day){showScreen('code');toast('Хичээлийн жилийн эрхийн хугацаа дууслаа. Сунгасан бол төлбөрөө дахин шалгана уу.');}
+    }
   }
-  schedulePromoExpiry();
-  document.addEventListener('visibilitychange',function(){if(!document.hidden)ktApplyPromo();});
+  function scheduleSchoolYearExpiry(){
+    var remaining=new Date(KT_SCHOOL_YEAR.endAt).getTime()-Date.now();
+    if(remaining>0)setTimeout(function(){refreshSchoolOffer();scheduleSchoolYearExpiry();},Math.min(remaining,2147483647));
+  }
+  try{ktApplySchoolYearOffer();}catch(e){}
+  scheduleSchoolYearExpiry();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)refreshSchoolOffer();});
 })();
 
 
