@@ -4271,6 +4271,19 @@ function getLocalDateKey(d){
   if(isNaN(x.getTime()))x=new Date();
   return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0')+'-'+String(x.getDate()).padStart(2,'0');
 }
+/* Өмнөх хугацааны бүртгэл — он, сар, өдөр тусдаа. */
+function ktHistoricalMonth(m){return /^\d{4}-(0[1-9]|1[0-2])$/.test(String(m||''))&&m<=getLocalDateKey().slice(0,7);}
+function ktHistoricalDate(d){
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(String(d||''))||d>getLocalDateKey())return false;
+  var dt=new Date(d+'T00:00:00');return !isNaN(dt.getTime())&&getLocalDateKey(dt)===d;
+}
+function ktPreviousCalendarMonth(){
+  var d=new Date();return getLocalDateKey(new Date(d.getFullYear(),d.getMonth()-1,1)).slice(0,7);
+}
+function ktDateForMonth(m){return ktHistoricalMonth(m)&&m!==getLocalDateKey().slice(0,7)?m+'-01':getLocalDateKey();}
+function ktDailyMonth(){return ktHistoricalMonth(cur.observationMonth)?cur.observationMonth:getLocalDateKey().slice(0,7);}
+function ktSetDailyMonth(m){if(!ktHistoricalMonth(m)){toast('Өнөөдрөөс хойших сар сонгохгүй.');renderDailyTab();return;}cur.observationMonth=m;cur.month=String(parseInt(m.slice(5),10));renderDailyTab();}
+function ktRecordDateError(){toast('Ажиглалт хийсэн бодит огноогоо сонгоно уу (өнөөдрөөс хойшихгүй).');}
 function parseSafeDate(s){
   if(!s)return null;
   var d=(typeof s==='string'&&/^\d{4}-\d{2}-\d{2}$/.test(s))?new Date(s+'T00:00:00'):new Date(s);
@@ -5736,9 +5749,9 @@ function tdOverview(){
 }
 
 function tdMonthly(){
-  var d=tdEnsure(),m=tdMonth(),r=d.monthlyWork[m]||{goal:'',tasks:[]};
+  var d=tdEnsure(),m=TD.workMonth||tdMonth(),r=d.monthlyWork[m]||{goal:'',tasks:[]};
   return '<div class="td-card td-form"><h3>🗓 Сарын ажлын төлөвлөгөө</h3>'+
-    '<label>Сар</label><input id="tdMon" type="month" value="'+m+'">'+
+    '<label>Сар</label><input id="tdMon" type="month" value="'+m+'" onchange="if(this.value){TD.workMonth=this.value;renderTeacherDocs();}">'+
     '<label>Сарын зорилго</label><textarea id="tdMonGoal">'+ktEsc(r.goal||'')+'</textarea>'+
     '<label>Хийх ажил</label><input id="tdMonTask" placeholder="Жишээ: Эцэг эхийн уулзалт зохион байгуулах">'+
     '<label>Хугацаа</label><input id="tdMonWhen" placeholder="IX/01–10">'+
@@ -5753,14 +5766,14 @@ function tdMonthly(){
 }
 function tdAddMonthlyTask(){
   var d=tdEnsure(),m=tdVal('tdMon')||tdMonth();
-  if(!d.monthlyWork[m])d.monthlyWork[m]={goal:'',tasks:[]};
+  TD.workMonth=m;if(!d.monthlyWork[m])d.monthlyWork[m]={goal:'',tasks:[]};
   var task=tdVal('tdMonTask'); if(!task){toast('Хийх ажлаа бичнэ үү');return;}
   d.monthlyWork[m].goal=tdVal('tdMonGoal');
   d.monthlyWork[m].tasks.push({task:task,when:tdVal('tdMonWhen'),who:tdVal('tdMonWho'),result:tdVal('tdMonResult'),done:false});
   saveDB();renderTeacherDocs();toast('Сарын ажил нэмэгдлээ ✓');
 }
 function tdToggleMonthly(i,on){
-  var d=tdEnsure(),m=tdMonth();
+  var d=tdEnsure(),m=TD.workMonth||tdMonth();
   if(d.monthlyWork[m]&&d.monthlyWork[m].tasks[i])d.monthlyWork[m].tasks[i].done=!!on;
   saveDB();
 }
@@ -5901,7 +5914,21 @@ function tdAddDev(){
   saveDB();renderTeacherDocs();toast('Мэргэжлийн хөгжлийн тэмдэглэл хадгалагдлаа ✓');
 }
 
-function tdSetReportMonth(v){TD.reportMonth=v;renderTeacherDocs();}
+function tdSetReportMonth(v){var e=$('tdReportMonth'),old=TD.reportMonth||tdMonth();if(!ktHistoricalMonth(v)){if(e)e.value=old;toast('Зөв тайлангийн сар сонгоно уу');return;}
+  var t=$('tdReportText');if(v!==old&&t&&t.value!==t.defaultValue&&!confirm('Хадгалаагүй тайланг орхиод сар солих уу?')){if(e)e.value=old;return;}
+  TD.reportMonth=v;renderTeacherDocs();
+}
+function tdSaveMonthlyReport(){
+  var m=TD.reportMonth||tdMonth(),t=$('tdReportText');if(!t||!ktHistoricalMonth(m))return;
+  var d=tdEnsure();if(!d.monthlyReports)d.monthlyReports={};
+  d.monthlyReports[m]={text:t.value.trim(),updatedAt:new Date().toISOString()};saveDB();ktFlushLocalSave();t.defaultValue=t.value;
+  toast(ktReportMonthTitle(m)+'-ын тайлан хадгалагдлаа ✓');if(typeof ktPersistCriticalSave==='function')ktPersistCriticalSave('Сарын ажлын тайлан');
+}
+function tdPrintMonthlyReport(){
+  var m=TD.reportMonth||tdMonth(),t=$('tdReportText'),auto=$('tdReportAuto'),pw=window.open('','_blank');
+  if(!pw){toast('Хэвлэх цонх нээхийг зөвшөөрнө үү.');return;}
+  pw.document.write('<!doctype html><html lang="mn"><head><meta charset="utf-8"><title>Сарын ажлын тайлан</title><style>@page{size:A4;margin:18mm}body{font:12pt/1.7 Arial,sans-serif;color:#263238}h1{font-size:19pt;color:#0f766e}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:inherit}</style></head><body><h1>'+ktEsc(ktReportMonthTitle(m))+' — багшийн ажлын тайлан</h1><h2>Багшийн тайлан</h2><pre>'+ktEsc(t?t.value:'')+'</pre><h2>Бүртгэлд тулгуурласан нэгтгэл</h2><p>'+ktEsc(auto?auto.textContent:'')+'</p></body></html>');pw.document.close();pw.focus();setTimeout(function(){pw.print();},300);
+}
 function tdOpenChildMonthReport(cid,m){
   var c=(DB.children||[]).filter(function(x){return String(x.id)===String(cid);})[0];
   if(!c){toast('Хүүхэд олдсонгүй');return;}
@@ -5910,7 +5937,8 @@ function tdOpenChildMonthReport(cid,m){
   switchSubtab('report');
 }
 function tdReport(){
-  var d=tdEnsure(),m=TD.reportMonth||tdMonth();
+  var d=tdEnsure(),m=ktHistoricalMonth(TD.reportMonth)?TD.reportMonth:tdMonth();TD.reportMonth=m;
+  var saved=(d.monthlyReports||{})[m]||{};
   var countMonth=function(arr){return (arr||[]).filter(function(x){return String(x.date||'').slice(0,7)===m;}).length;};
   var monthNum=String(parseInt(m.split('-')[1],10)),obs=0,byChild=[];
   (DB.children||[]).forEach(function(c){
@@ -5921,7 +5949,8 @@ function tdReport(){
   var work=d.monthlyWork[m],done=work&&work.tasks?work.tasks.filter(function(x){return x.done;}).length:0,total=work&&work.tasks?work.tasks.length:0;
   return '<div class="td-card"><h3>📊 Сарын ажлын тайлан</h3>'+
     '<label style="font-size:12px;font-weight:800;display:block;margin-bottom:7px;">Тайлангийн сар сонгох</label>'+
-    '<input type="month" value="'+ktEsc(m)+'" onchange="tdSetReportMonth(this.value)" style="padding:10px;width:100%;border:1px solid #99f6e4;border-radius:10px;font-size:14px;margin-bottom:12px;">'+
+    '<input id="tdReportMonth" type="month" max="'+tdMonth()+'" value="'+ktEsc(m)+'" onchange="tdSetReportMonth(this.value)" style="padding:10px;width:100%;border:1px solid #99f6e4;border-radius:10px;font-size:14px;margin-bottom:12px;">'+
+    '<div style="display:flex;gap:6px;margin-bottom:12px;"><button class="td-btn sec" style="flex:1;" onclick="tdSetReportMonth(ktPreviousCalendarMonth())">Өнгөрсөн сар</button><button class="td-btn sec" style="flex:1;" onclick="tdSetReportMonth(tdMonth())">Энэ сар</button></div>'+
     '<div class="td-grid">'+
     '<div class="td-stat"><b>'+obs+'</b><span>хүүхдийн ажиглалт</span></div>'+
     '<div class="td-stat"><b>'+center+'</b><span>орчин / төвийн хяналт</span></div>'+
@@ -5936,9 +5965,10 @@ function tdReport(){
       '<span style="font-size:12px;"><b>'+ktEsc(x.c.name||'Хүүхэд')+'</b><small style="display:block;">'+x.n+' ажиглалт</small></span>'+
       '<button class="td-btn sec" style="width:auto;padding:8px 10px;font-size:11px;" onclick="tdOpenChildMonthReport(\''+String(x.c.id).replace(/'/g,'')+'\',\''+m+'\')">📝 Дүгнэлт</button></div>';}).join(''):'<div class="td-note">Хүүхэд бүртгэлгүй байна.</div>')+
     '</div>'+
-    '<div class="td-card"><h3>Автоматаар бэлтгэсэн товч тайлан</h3><div class="td-report">'+
+    '<div class="td-card td-form"><h3>'+ktReportMonthTitle(m)+' · багшийн ажлын тайлан</h3><label for="tdReportText">Хийсэн ажил, үр дүн, дүгнэлт</label><textarea id="tdReportText" rows="8" placeholder="Тухайн сард бодитоор хийсэн ажлаа нөхөж бичнэ үү.">'+ktEsc(saved.text||'')+'</textarea><button class="td-btn" onclick="tdSaveMonthlyReport()">Хадгалах</button></div>'+
+    '<div class="td-card"><h3>Автоматаар бэлтгэсэн товч тайлан</h3><div class="td-report" id="tdReportAuto">'+
     'Тайлант сард хүүхдийн хөгжлийн <b>'+obs+'</b> ажиглалт, сургалтын орчин/төвийн <b>'+center+'</b> хяналт, хүүхэд хамгааллын <b>'+protect+'</b> анхан тэмдэглэл, эцэг эхтэй мэдээлэл солилцсон <b>'+parents+'</b> бүртгэл, мэргэжлийн хөгжлийн <b>'+dev+'</b> тэмдэглэл, хүүхдийн бүтээл/нотолгооны <b>'+evidence+'</b> бүртгэл хөтөлсөн. Сарын төлөвлөсөн ажлын биелэлт <b>'+done+'/'+total+'</b> байна.'+
-    '</div><button class="td-btn sec" onclick="window.print()">🖨 Хэвлэх / PDF</button></div>';
+    '</div><button class="td-btn sec" onclick="tdPrintMonthlyReport()">🖨 Хэвлэх / PDF</button></div>';
 }
 
 function renderTeacherDocs(){
@@ -6564,7 +6594,7 @@ function openSelectedReport(kind){
 }
 
 function openObs(child){
-  cur.childId=child.id;cur.q='9';cur.age=child.age;
+  cur.childId=child.id;cur.q='9';cur.age=child.age;cur.observationMonth=getLocalDateKey().slice(0,7);cur.reportMonth=cur.observationMonth;
   $('obsName').textContent=child.name;
   $('obsMeta').textContent=ageLabel(child.age)+' • 2026-2027';
   updateObsSummary(child);
@@ -7263,33 +7293,30 @@ async function ktPrintMonthlyObservations(month,childId){
 }
 function ktPrintCurrentChildMonth(){
   if(!cur.childId){toast('Хүүхэд сонгоно уу.');return;}
-  ktPrintMonthlyObservations(cur.month,cur.childId);
+  ktPrintMonthlyObservations(ktDailyMonth(),cur.childId);
 }
 function obs2PrintMonth(month){
-  ktPrintMonthlyObservations(month||String(new Date().getMonth()+1),null);
+  ktPrintMonthlyObservations(ktHistoricalMonth(month)?month:getLocalDateKey().slice(0,7),null);
 }
 function renderDailyTab(){
   var w=$('subtab-daily');w.innerHTML='';
-  if(!cur.month||MONTHS.indexOf(cur.month)<0){var cm=String(new Date().getMonth()+1);cur.month=MONTHS.indexOf(cm)>=0?cm:'9';}
-  var mtabs=document.createElement('div');mtabs.className='obs-qtabs';mtabs.style.marginBottom='12px';
-  MONTHS.forEach(function(m){
-    var b=document.createElement('button');b.className='q-tab'+(cur.month===m?' active':'');b.style.flex='0 0 auto';
-    b.textContent=m+' сар';
-    b.onclick=(function(mm){return function(){cur.month=mm;renderDailyTab();};})(m);
-    mtabs.appendChild(b);
-  });
+  var m=ktDailyMonth();cur.observationMonth=m;cur.month=String(parseInt(m.slice(5),10));
+  var mtabs=document.createElement('div');mtabs.style.cssText='display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:12px;';
+  mtabs.innerHTML='<label for="ktDailyMonth" style="font-size:12px;font-weight:800;">Ажиглалтын он, сар</label>'+
+    '<input id="ktDailyMonth" class="f-input" type="month" max="'+getLocalDateKey().slice(0,7)+'" value="'+m+'" onchange="ktSetDailyMonth(this.value)" style="flex:1;min-width:135px;">'+
+    '<div style="display:flex;gap:6px;width:100%;"><button class="ks-btn ks-btn--secondary ks-btn--sm" onclick="ktSetDailyMonth(ktPreviousCalendarMonth())" style="flex:1;">Өнгөрсөн сар</button><button class="ks-btn ks-btn--secondary ks-btn--sm" onclick="ktSetDailyMonth(getLocalDateKey().slice(0,7))" style="flex:1;">Энэ сар</button></div>';
   w.appendChild(mtabs);
   var head=document.createElement('div');head.style.cssText='display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;gap:8px;flex-wrap:wrap;';
-  head.innerHTML='<div style="font-size:12px;color:#9ca3af;line-height:1.4;flex:1;min-width:120px;">'+cur.month+' сарын өдөр тутмын<br>ажиглалт (СҮД-ээр)</div>';
+  head.innerHTML='<div style="font-size:12px;color:#9ca3af;line-height:1.4;flex:1;min-width:120px;">'+ktReportMonthTitle(m)+' · өдөр тутмын<br>ажиглалт (СҮД-ээр)</div>';
   var acts=document.createElement('div');acts.style.cssText='display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;';
   var printBtn=document.createElement('button');printBtn.textContent='🖨 Хэвлэх / PDF';printBtn.style.cssText='flex-shrink:0;border:1px solid #99f6e4;background:#f0fdfa;color:#0f766e;border-radius:10px;padding:9px 11px;font-family:inherit;font-weight:700;font-size:11.5px;';
   printBtn.onclick=function(){ktPrintCurrentChildMonth();};
   var addBtn=document.createElement('button');addBtn.textContent='+ Ажиглалт';addBtn.style.cssText='flex-shrink:0;border:none;background:#0d9488;color:#fff;border-radius:10px;padding:9px 14px;font-family:inherit;font-weight:700;font-size:12px;';
-  addBtn.onclick=function(){openNewObs(null);};
+  addBtn.onclick=function(){openNewObs(null,ktDateForMonth(m));};
   acts.appendChild(printBtn);acts.appendChild(addBtn);head.appendChild(acts);w.appendChild(head);
   var fc=document.createElement('div');fc.id='dailyFormBox';w.appendChild(fc);
   var all=(DB.dailyObs&&DB.dailyObs[cur.childId])?DB.dailyObs[cur.childId]:[];
-  var list=all.filter(function(e){return ktReportDateMonth(e)===cur.month;}).slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'');});
+  var list=all.filter(function(e){return ktRecordInMonth(e,m);}).slice().sort(function(a,b){return (b.date||'').localeCompare(a.date||'');});
   var meta=sectionMeta();
   if(!list.length){var e=document.createElement('div');e.className='note-disclaimer';e.style.textAlign='center';e.textContent='Энэ сард ажиглалт алга. "+ Ажиглалт" дарж нэмнэ үү.';w.appendChild(e);return;}
   list.forEach(function(en){
@@ -7408,11 +7435,11 @@ function openDailyForm(){
   var box=$('dailyFormBox');if(!box)return;
   if(box.innerHTML){box.innerHTML='';return;}
   var dirOpts=SECTIONS.map(function(s){return '<option value="'+s.cls+'">'+s.icon+' '+s.label+'</option>';}).join('');
-  var today=getLocalDateKey();
+  var today=ktDateForMonth(ktDailyMonth());
   box.innerHTML='<div class="daily-card" style="margin-bottom:12px;border:2px solid #0d9488;">'+
     '<div class="f-group"><label class="f-label">Суралцахуйн чиглэл</label><select class="f-input" id="dlDir" onchange="fillDailyOutcomes()">'+dirOpts+'</select></div>'+
     '<div class="f-group"><label class="f-label">СҮД (Суралцахуйн үр дүн)</label><select class="f-input" id="dlOutcome"></select></div>'+
-    '<div class="f-group"><label class="f-label">Огноо</label><input class="f-input" type="date" id="dlDate" value="'+today+'"></div>'+
+    '<div class="f-group"><label class="f-label">Огноо</label><input class="f-input" type="date" id="dlDate" max="'+getLocalDateKey()+'" required value="'+today+'"></div>'+
     '<div class="f-group"><label class="f-label">Ажиглалт</label><textarea class="f-input" id="dlText" rows="3" placeholder="Түлхүүр үг бичээд AI-аар дэлгэрүүлж болно"></textarea></div>'+
     '<button type="button" id="dlAiBtn" onclick="dlAISuggest()" class="ks-btn ks-btn--secondary" style="margin-bottom:12px;">✨ AI-аар бичих</button>'+
     '<div class="f-group"><label class="f-label">📎 Зураг / Файл (заавал биш)</label><input class="f-input" type="file" id="dlFile" onchange="dlPreview()"></div>'+
@@ -7452,7 +7479,7 @@ async function saveDaily(){
   var lvl=a79Level(cur.age);var dir=$('dlDir').value;
   var list=((SUD[dir]||{})[lvl])||[];
   var oi=parseInt($('dlOutcome').value,10);var oc=list[oi]||{};
-  var date=$('dlDate').value;var text=$('dlText').value.trim();
+  var date=$('dlDate').value;var text=$('dlText').value.trim();if(!ktHistoricalDate(date)){ktRecordDateError();return;}
   var entryId='o'+Date.now();
   var photoPath='';var fileMeta=null;
   var fin=$('dlFile');var f=fin&&fin.files&&fin.files[0];
@@ -7466,7 +7493,8 @@ async function saveDaily(){
   }
   if(!DB.dailyObs)DB.dailyObs={};
   if(!DB.dailyObs[cur.childId])DB.dailyObs[cur.childId]=[];
-  DB.dailyObs[cur.childId].push({id:entryId,month:cur.month,dir:dir,code:oc.code||'',outcome:oc.text||'',date:date,text:text,photo:photoPath,file:fileMeta});
+  DB.dailyObs[cur.childId].push({id:entryId,month:nobsMonthFromDate(date),dir:dir,code:oc.code||'',outcome:oc.text||'',date:date,text:text,photo:photoPath,file:fileMeta,createdAt:new Date().toISOString()});
+  cur.observationMonth=date.slice(0,7);
   if(!saveDB())return;
   ktFlushLocalSave();
   renderDailyTab();
@@ -7514,8 +7542,8 @@ function renderPendingPhotos(){
 async function saveDailyLog(){
   var noteEl=$('dailyNoteInput');var note=noteEl?noteEl.value.trim():'';
   if(!pendingEmotion&&!note&&!pendingPhotos.length){toast('Дор хаяж нэг зүйл бөглөнө үү');return;}
-  var dateEl=$('dailyDateInput');var chosenDate=dateEl&&dateEl.value?dateEl.value:getLocalDateKey();
-  var entry={id:'d'+Date.now(),date:chosenDate,emotion:pendingEmotion,
+  var dateEl=$('dailyDateInput');var chosenDate=dateEl?dateEl.value:getLocalDateKey();if(!ktHistoricalDate(chosenDate)){ktRecordDateError();return;}
+  var entry={id:'d'+Date.now(),date:chosenDate,createdAt:new Date().toISOString(),emotion:pendingEmotion,
     social:pendingSkills.social,language:pendingSkills.language,creativity:pendingSkills.creativity,movement:pendingSkills.movement,
     domains:pendingTags.slice(),note:note,photos:pendingPhotos.slice()};
   if(!DB.dailyLogs[cur.childId])DB.dailyLogs[cur.childId]=[];
@@ -7762,13 +7790,13 @@ function ktReportAllRecords(cid){
   ((DB.docs&&DB.docs[cid])||[]).forEach(function(r){add(r,'doc');});
   return out.sort(function(a,b){return a.date.localeCompare(b.date);});
 }
-function ktReportMonthRecords(cid,month){
+function ktRecordInMonth(r,month){
   var key=ktReportMonthKey(month),num=String(parseInt(key.slice(5),10));
-  return ktReportAllRecords(cid).filter(function(r){
-    if(/^\d{4}-\d{2}/.test(r.date))return r.date.slice(0,7)===key;
-    return ktReportDateMonth(r)===num&&key===ktObsSchoolMonthKey(num);
-  });
+  var date=String(r.date||r.observed_at||'');
+  if(/^\d{4}-\d{2}/.test(date))return date.slice(0,7)===key;
+  return ktReportDateMonth(r)===num&&key===ktObsSchoolMonthKey(num);
 }
+function ktReportMonthRecords(cid,month){return ktReportAllRecords(cid).filter(function(r){return ktRecordInMonth(r,month);});}
 function ktReportConclusionKey(cid,month){return String(cid)+'_'+ktReportMonthKey(month);}
 function ktReportDraft(cid,month){
   var obs=ktReportMonthRecords(cid,month),parts=[];
@@ -7796,9 +7824,10 @@ function ktReportStoredConclusion(cid,month){
 function ktReportSaveConclusion(){
   var el=$('ktReportConclusionInput'),cid=cur.childId,month=ktReportMonth();
   if(!el||!cid)return;
+  if(!ktHistoricalMonth(month)){toast('Зөв тайлангийн сар сонгоно уу');return;}
   if(!DB.monthlyConclusions)DB.monthlyConclusions={};
   DB.monthlyConclusions[ktReportConclusionKey(cid,month)]=el.value.trim();
-  saveDB();
+  saveDB();ktFlushLocalSave();el.defaultValue=el.value;
   if(typeof ktPersistCriticalSave==='function')ktPersistCriticalSave('Хүүхдийн сарын дүгнэлт');
   toast('Сарын дүгнэлт хадгалагдлаа ✓');
 }
@@ -7809,6 +7838,7 @@ function ktReportMonthPanel(){
   w.innerHTML='<div style="background:#f0fdfa;border:1px solid #99f6e4;border-radius:12px;padding:12px;margin:12px 0;">'+
     '<div style="font-size:13px;font-weight:800;color:#0f766e;">📝 '+ktEsc(ktReportMonthTitle(m))+' · хүүхдийн дүгнэлт</div>'+
     '<div style="font-size:12px;color:#475569;margin:6px 0 10px;">Бүртгэлтэй ажиглалт: <b>'+rows.length+'</b> · Хүүхэд тус бүрээр, сар бүр тусад нь хадгална.</div>'+
+    '<button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" style="width:100%;margin-bottom:8px;" onclick="ktReportAddObservation()">＋ Энэ сард ажиглалт нөхөж нэмэх</button>'+
     '<div style="font-size:11px;color:#64748b;margin-bottom:8px;">Автомат ноорог нь зөвхөн багшийн бодит тэмдэглэлд тулгуурлана. Хүүхдийн чадварыг нотолгоогүйгээр үнэлэхгүй.</div>'+
     '<textarea id="ktReportConclusionInput" class="f-input" rows="9" style="width:100%;font-size:12.5px;line-height:1.6;" placeholder="Сарын дүгнэлтээ энд бичнэ үү...">'+ktEsc(saved||ktReportDraft(cur.childId,m))+'</textarea>'+
     '<div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:9px;">'+
@@ -7818,6 +7848,15 @@ function ktReportMonthPanel(){
       '<button type="button" class="act-btn" style="flex:1;min-width:120px;background:#fff;border:1px solid #99f6e4;color:#0f766e;" onclick="ktReportPrintMonth()">🖨 Дүгнэлт / PDF</button>'+
     '</div></div>';
 }
+function ktReportUnsaved(){var ed=$('ktReportConclusionInput');return ed&&ed.value!==ed.defaultValue;}
+function ktReportChooseMonth(m){var e=$('ktReportMonthSelect');if(!e)return;
+  var old=cur.reportMonth||getLocalDateKey().slice(0,7);
+  if(!ktHistoricalMonth(m)){e.value=old;toast('Зөв тайлангийн сар сонгоно уу');return;}
+  if(m===old){e.value=old;return;}
+  if(ktReportUnsaved()&&!confirm('Дүгнэлтийн хадгалаагүй өөрчлөлтийг орхиод сар солих уу?')){e.value=old;return;}
+  cur.reportMonth=m;cur.observationMonth=m;cur.month=String(parseInt(m.slice(5),10));e.value=m;ktReportMonthPanel();var out=$('reportOutput');if(out)out.innerHTML='';
+}
+function ktReportAddObservation(){if(ktReportUnsaved()&&!confirm('Дүгнэлтийн хадгалаагүй өөрчлөлтийг орхих уу?'))return;openNewObs(null,ktDateForMonth(ktReportMonth()));}
 function ktReportRefreshDraft(){
   var el=$('ktReportConclusionInput');if(!el)return;
   if(el.value.trim()&&!confirm('Одоогийн бичвэрийг шинээр үүсгэсэн нооргоор солих уу?'))return;
@@ -8195,7 +8234,7 @@ var NOBS_STARTERS=['Өнөөдөр...','Бие даан...','Найзтайга�
 
 function nobsDraftKey(cid){return 'kindertrack_observation_draft_'+cid;}
 function nobsNowTime(){var d=new Date();return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');}
-function nobsMonthFromDate(ds){try{var m=String(parseInt(ds.split('-')[1],10));return MONTHS.indexOf(m)>=0?m:(cur.month||'9');}catch(e){return cur.month||'9';}}
+function nobsMonthFromDate(ds){return ktHistoricalDate(ds)?String(parseInt(ds.slice(5,7),10)):String(new Date().getMonth()+1);}
 
 /* ---- Draft (media-гүй, зөвхөн текст талбарууд) ---- */
 function nobsSaveDraft(){
@@ -8228,11 +8267,11 @@ function nobsRestoreDraft(){
 function nobsDiscardDraft(){nobsClearDraft(cur.childId);closeModal('modal-obsdraft');}
 
 /* ---- Нээх ---- */
-function openNewObs(child){
+function openNewObs(child,date){
   var c=child||(DB.children||[]).filter(function(x){return x.id===cur.childId;})[0];
   if(!c){toast('Эхлээд хүүхэд сонгоно уу');return;}
   cur.childId=c.id;cur.age=c.age;
-  NOBS={childIds:[c.id],date:getLocalDateKey(),time:nobsNowTime(),text:'',domains:[],
+  NOBS={childIds:[c.id],date:ktHistoricalDate(date)?date:getLocalDateKey(),time:nobsNowTime(),text:'',domains:[],
     outcomeIdx:'',type:'daily',emotion:null,highlighted:false,highlightTitle:'',parentShare:false,
     parentMessage:'',photos:[],audioUrl:null,videoName:''};
   NOBS_SAVING=false;
@@ -8243,7 +8282,10 @@ function openNewObs(child){
 function openNewObsFromTab(){openNewObs(null);}
 
 /* ---- Талбар өөрчлөлт ---- */
-function nobsSetField(k,v){NOBS[k]=v;nobsSaveDraft();}
+function nobsSetField(k,v){NOBS[k]=v;if(k==='date')nobsDateHint();nobsSaveDraft();}
+function nobsDateHint(){var h=$('nobsDateHint');if(h)h.textContent=ktHistoricalDate(NOBS.date)?(NOBS.date<getLocalDateKey()?'Нөхөж бүртгэж байна: '+formatLocalDate(NOBS.date):'Өнөөдрийн ажиглалт'):'Бодит огноогоо сонгоно уу.';}
+function nobsSetMonth(m){var e=$('nobsDate');if(!e)return;e.value=ktDateForMonth(m);nobsSetField('date',e.value);e.focus();}
+
 function nobsText(v){NOBS.text=v;var c=$('nobsCount');if(c)c.textContent=v.length+' тэмдэгт';nobsSaveDraft();}
 function nobsInsertStarter(s){
   var ta=$('nobsText');if(!ta)return;
@@ -8350,6 +8392,7 @@ function nobsValid(){
 }
 async function saveNewObs(){
   if(NOBS_SAVING)return;
+  if(!ktHistoricalDate(NOBS.date)){ktRecordDateError();return;}
   if(!nobsValid()){toast('Ажиглалтын мэдээллээс дор хаяж нэгийг нэмнэ үү.');return;}
   if(!NOBS.childIds.length){toast('Хүүхэд сонгоно уу');return;}
   NOBS_SAVING=true;
@@ -8395,20 +8438,22 @@ async function saveNewObs(){
       savedCount++;lastId=entryId;
     }
     try{if(NOBS){NOBS.authorRole=ktRole();NOBS.authorName=(DB.user&&DB.user.name)||'';}}catch(e){}
-  saveDB();
+  if(NOBS_DRAFTT){clearTimeout(NOBS_DRAFTT);NOBS_DRAFTT=null;}
+  saveDB();ktFlushLocalSave();
   }catch(e){
     console.error('saveNewObs',e);toast('Хадгалахад алдаа гарлаа');
     NOBS_SAVING=false;cur.childId=origChild;
     if(btn){btn.disabled=false;btn.textContent='Хадгалах';}
     return;
   }
-  cur.childId=NOBS.childIds[0];
+  cur.childId=NOBS.childIds[0];cur.observationMonth=NOBS.date.slice(0,7);cur.month=nobsMonthFromDate(NOBS.date);cur.reportMonth=cur.observationMonth;
   NOBS_SAVING=false;
   if(btn){btn.disabled=false;btn.textContent='Хадгалах';}
   try{if($('tlListWrap'))renderTlList();if($('subtab-daily'))renderDailyTab();}catch(e){}
   var sc=$('nobsSuccessMsg');
-  if(sc)sc.textContent=savedCount>1?(savedCount+' хүүхдэд ажиглалт хадгалагдлаа.'):'Ажиглалт амжилттай хадгалагдлаа.';
+  if(sc)sc.textContent=formatLocalDate(NOBS.date)+'-ны '+(savedCount>1?(savedCount+' хүүхдийн ажиглалт хадгалагдлаа.'):'ажиглалт хадгалагдлаа.');
   openModal('modal-obssuccess');
+  if(typeof ktPersistCriticalSave==='function')ktPersistCriticalSave('Ажиглалт');
 }
 function nobsGoTimeline(){
   closeModal('modal-obssuccess');
@@ -8418,12 +8463,12 @@ function nobsGoTimeline(){
 function nobsAddAnother(){
   closeModal('modal-obssuccess');
   var c=(DB.children||[]).filter(function(x){return x.id===cur.childId;})[0];
-  openNewObs(c);
+  openNewObs(c,NOBS.date);
 }
 function nobsBackToChild(){
   closeModal('modal-obssuccess');
   var c=(DB.children||[]).filter(function(x){return x.id===cur.childId;})[0];
-  if(c){openObs(c);switchSubtab('daily');}
+  if(c){var m=NOBS.date.slice(0,7);openObs(c);if(ktHistoricalMonth(m)){cur.observationMonth=m;cur.reportMonth=m;}switchSubtab('daily');}
   else goPage('children');
 }
 function nobsLeave(){
@@ -8511,7 +8556,7 @@ function renderNewObsPage(){
   var page=$('pg-newobs');if(!page)return;
   var child=(DB.children||[]).filter(function(c){return c.id===cur.childId;})[0];
   if(!child){page.innerHTML='<div style="text-align:center;color:#9ca3af;padding:40px;">Хүүхэд сонгогдоогүй байна.</div>';return;}
-  if(!NOBS.date)NOBS.date=getLocalDateKey();
+  if(NOBS.date==null)NOBS.date=getLocalDateKey();
   if(!NOBS.time)NOBS.time=nobsNowTime();
   if(!NOBS.childIds.length)NOBS.childIds=[child.id];
   var idx=DB.children.indexOf(child);
@@ -8533,9 +8578,11 @@ function renderNewObsPage(){
        '<div id="nobsChildChips" style="display:flex;gap:8px;overflow-x:auto;padding-bottom:6px;-webkit-overflow-scrolling:touch;"></div>'+
        '<div style="font-size:11px;color:#9ca3af;margin:4px 0 12px;">Олон хүүхэд сонгвол тус бүрд ажиглалт хадгалагдана.</div>'+
        '<div style="display:flex;gap:10px;">'+
-         '<div style="flex:1;min-width:0;"><label class="f-label" for="nobsDate">Огноо</label><input class="f-input" style="width:100%;min-width:0;box-sizing:border-box;" type="date" id="nobsDate" value="'+NOBS.date+'" onchange="nobsSetField(\'date\',this.value)"></div>'+
+         '<div style="flex:1;min-width:0;"><label class="f-label" for="nobsDate">Огноо</label><input class="f-input" style="width:100%;min-width:0;box-sizing:border-box;" type="date" id="nobsDate" max="'+getLocalDateKey()+'" value="'+ktEsc(NOBS.date||'')+'" required onchange="nobsSetField(\'date\',this.value)"></div>'+
          '<div style="flex:1;min-width:0;"><label class="f-label" for="nobsTime">Цаг</label><input class="f-input" style="width:100%;min-width:0;box-sizing:border-box;" type="time" id="nobsTime" value="'+NOBS.time+'" onchange="nobsSetField(\'time\',this.value)"></div>'+
        '</div>'+
+       '<div style="display:flex;gap:6px;margin-top:8px;"><button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" style="flex:1;" onclick="nobsSetMonth(ktPreviousCalendarMonth())">Өнгөрсөн сар</button><button type="button" class="ks-btn ks-btn--secondary ks-btn--sm" style="flex:1;" onclick="nobsSetMonth(getLocalDateKey().slice(0,7))">Өнөөдөр</button></div>'+
+       '<div id="nobsDateHint" style="font-size:12px;font-weight:700;color:#0f766e;margin-top:8px;">'+(ktHistoricalDate(NOBS.date)&&NOBS.date<getLocalDateKey()?'Нөхөж бүртгэж байна: '+formatLocalDate(NOBS.date):'Ажиглалт хийсэн бодит огноогоо сонгоно уу.')+'</div>'+
      '</div>'+
 
      '<div style="'+card+'"><div style="'+lbl+'">2. Суралцахуйн чиглэл ба СҮД</div>'+
@@ -12917,6 +12964,7 @@ function getObservationReviewQueue(){
   return list.filter(function(o){
     if(OBS2.fChild!=='all'&&o.childId!==OBS2.fChild)return false;
     if(OBS2.fDomain!=='all'&&o.domains.indexOf(OBS2.fDomain)<0)return false;
+    if(OBS2.fMonth&&o.date.slice(0,7)!==OBS2.fMonth)return false;
     if(OBS2.fRange==='week'&&o.date<weekAgo)return false;
     if(OBS2.fRange==='month'&&o.date<monthAgo)return false;
     if(OBS2.fRange==='today'&&o.date!==t)return false;
@@ -12940,11 +12988,15 @@ function obs2Back(){
   if(OBS2.view!=='home'){OBS2.view='home';OBS2.detail=null;renderObservationCenter();}
   else goPage('dashboard');
 }
-function obs2QuickNew(){
+function obs2SelectPreviousMonth(){OBS2.entryMonth=ktPreviousCalendarMonth();var e=$('obs2PrintMonth');if(e)e.value=OBS2.entryMonth;}
+function obs2EntryMonth(){var e=$('obs2PrintMonth'),m=e?e.value:OBS2.entryMonth;if(!ktHistoricalMonth(m)){toast('Зөв он, сар сонгоно уу');return null;}return m;}
+function obs2Backfill(){var m=obs2EntryMonth();if(!m)return;OBS2.entryMonth=m;obs2QuickNew(ktDateForMonth(m));}
+function obs2ShowMonth(){var m=obs2EntryMonth();if(!m)return;OBS2.entryMonth=m;OBS2.fRange='all';OBS2.fMonth=m;OBS2.fChild='all';OBS2.fDomain='all';OBS2.fStatus='all';OBS2.q='';obs2SetView('queue');}
+function obs2QuickNew(date){
   var kids=DB.children||[];
   if(!kids.length){toast('Эхлээд хүүхэд нэмнэ үү');goPage('children');return;}
   var c=kids.filter(function(x){return x.id===cur.childId;})[0]||kids[0];
-  openNewObs(c);
+  openNewObs(c,date);
 }
 function obs2QuickGroup(){
   var kids=DB.children||[];
@@ -12996,12 +13048,12 @@ function obs2HomeHtml(){
       obs2StatCard('🔎','Ажиглалт дутуу',s.coverage,'obs2SetView(\'coverage\')',s.coverage?'var(--accent)':'')+
     '</div>'+
     (s.incomplete?'<div class="ks-banner ks-banner--warning" style="margin-bottom:var(--sp-4);"><span>⚠️</span><span>'+s.incomplete+' ажиглалт дутуу мэдээлэлтэй байна. <b onclick="OBS2.fStatus=\'incomplete\';obs2SetView(\'queue\')" style="cursor:pointer;text-decoration:underline;">Шалгах</b></span></div>':'')+
-    '<div class="ks-card--soft" style="margin-bottom:var(--sp-4);border:1px solid #99f6e4;background:linear-gradient(135deg,#f0fdfa,#fff);">'+
-      '<div class="ks-spread" style="gap:10px;align-items:flex-end;"><div><div class="ks-title">🖨 Сарын ажиглалт</div><div class="ks-caption" style="margin-top:3px;">Сар сонгоод бүлгийн бүх ажиглалтыг хэвлэх эсвэл PDF болгон хадгална.</div></div>'+
-      '<select id="obs2PrintMonth" class="ks-input" style="width:105px;flex:0 0 105px;">'+
-        ['9','10','11','12','1','2','3','4','5'].map(function(m){var curm=String(new Date().getMonth()+1);return '<option value="'+m+'"'+(m===curm?' selected':'')+'>'+m+' сар</option>';}).join('')+
-      '</select></div>'+
-      '<button onclick="obs2PrintMonth(document.getElementById(\'obs2PrintMonth\').value)" class="ks-btn ks-btn--primary" style="width:100%;margin-top:10px;">🖨 Бүлгийн сарын ажиглалт хэвлэх / PDF</button>'+
+    '<div class="ks-card--soft" style="margin-bottom:var(--sp-4);border:1px solid #99f6e4;background:#f0fdfa;">'+
+      '<div class="ks-title">Сарын ажиглалт</div><div class="ks-caption" style="margin:5px 0 10px;">Өнгөрсөн саруудаа сонгоод ажиглалтаа нөхөж бүртгэх, харах, хэвлэх боломжтой.</div>'+
+      '<label class="ks-label" for="obs2PrintMonth">Он, сар</label><input type="month" id="obs2PrintMonth" class="ks-input" max="'+getLocalDateKey().slice(0,7)+'" value="'+(ktHistoricalMonth(OBS2.entryMonth)?OBS2.entryMonth:getLocalDateKey().slice(0,7))+'" onchange="if(ktHistoricalMonth(this.value))OBS2.entryMonth=this.value;" style="width:100%;margin:6px 0;">'+
+      '<button onclick="obs2SelectPreviousMonth()" class="ks-btn ks-btn--secondary ks-btn--sm" style="width:100%;margin-bottom:8px;">Өнгөрсөн сар</button>'+
+      '<button onclick="obs2Backfill()" class="ks-btn ks-btn--primary" style="width:100%;">＋ Сонгосон сард ажиглалт нэмэх</button>'+
+      '<div class="ks-grid-2" style="margin-top:8px;"><button onclick="obs2ShowMonth()" class="ks-btn ks-btn--secondary">Сарын жагсаалт</button><button onclick="obs2PrintMonth(document.getElementById(\'obs2PrintMonth\').value)" class="ks-btn ks-btn--secondary">Хэвлэх / PDF</button></div>'+
     '</div>'+
     '<div class="ks-card--soft" style="margin-bottom:var(--sp-4);">'+
       '<div class="ks-title" style="margin-bottom:var(--sp-3);">Хурдан үйлдэл</div>'+
@@ -13072,6 +13124,7 @@ function obs2QueueHtml(){
   if(OBS2.fStatus!=='all')active.push(['Төлөв',statuses.filter(function(s){return s[0]===OBS2.fStatus;})[0][1],"OBS2.fStatus='all'"]);
   if(OBS2.fDomain!=='all')active.push(['Чиглэл',(typeof ktSecLabel==='function'?ktSecLabel(OBS2.fDomain):OBS2.fDomain),"OBS2.fDomain='all'"]);
   if(OBS2.fChild!=='all'){var cc=obs2Child(OBS2.fChild);active.push(['Хүүхэд',cc?cc.name:'',"OBS2.fChild='all'"]);}
+  if(OBS2.fMonth)active.push(['Сар',ktReportMonthTitle(OBS2.fMonth),"OBS2.fMonth=''"]);
   if(OBS2.fRange!=='all')active.push(['Хугацаа',ranges.filter(function(s){return s[0]===OBS2.fRange;})[0][1],"OBS2.fRange='all'"]);
   return '<div class="ks-card--soft" style="margin-bottom:var(--sp-4);">'+
       '<div class="ks-search" style="margin-bottom:10px;"><span class="ks-search__icon">🔎</span>'+
@@ -13086,6 +13139,7 @@ function obs2QueueHtml(){
           ranges.map(function(r){return '<option value="'+r[0]+'"'+(OBS2.fRange===r[0]?' selected':'')+'>'+r[1]+'</option>';}).join('')+'</select></div>'+
       '<select class="ks-input" onchange="OBS2.fChild=this.value;renderObservationCenter()" aria-label="Хүүхэд" style="margin-top:8px;"><option value="all">Бүх хүүхэд</option>'+
         (DB.children||[]).map(function(c){return '<option value="'+c.id+'"'+(OBS2.fChild===c.id?' selected':'')+'>'+ktEsc(c.name)+'</option>';}).join('')+'</select>'+
+      '<label class="ks-label" for="obs2FilterMonth" style="display:block;margin-top:8px;">Тодорхой он, сараар шүүх</label><input id="obs2FilterMonth" type="month" class="ks-input" value="'+(OBS2.fMonth||'')+'" max="'+getLocalDateKey().slice(0,7)+'" onchange="OBS2.fMonth=ktHistoricalMonth(this.value)?this.value:\'\';OBS2.fRange=\'all\';renderObservationCenter();" style="margin-top:4px;">'+
       (active.length?'<div class="ks-hstack" style="flex-wrap:wrap;margin-top:10px;">'+active.map(function(a){
         return '<button onclick="'+a[2]+';renderObservationCenter()" class="ks-chip ks-chip--active" style="min-height:34px;">'+a[0]+': '+ktEsc(a[1])+' ✕</button>';}).join('')+'</div>':'')+
     '</div>'+
@@ -14947,11 +15001,12 @@ function renderReportTab(){
   var monthWrap=document.createElement('div');
   monthWrap.style.cssText='margin-top:12px;display:flex;align-items:center;gap:9px;flex-wrap:wrap;';
   monthWrap.innerHTML='<label for="ktReportMonthSelect" style="font-size:12px;font-weight:800;color:#334155;">Дүгнэлт гаргах сар</label>';
-  var monthSelect=document.createElement('input');monthSelect.type='month';monthSelect.id='ktReportMonthSelect';monthSelect.className='f-input';monthSelect.value=cur.reportMonth||ktReportMonthKey(cur.month||String(new Date().getMonth()+1));
+  var monthSelect=document.createElement('input');monthSelect.type='month';monthSelect.id='ktReportMonthSelect';monthSelect.className='f-input';monthSelect.value=ktHistoricalMonth(cur.reportMonth)?cur.reportMonth:getLocalDateKey().slice(0,7);cur.reportMonth=monthSelect.value;monthSelect.max=getLocalDateKey().slice(0,7);
   monthSelect.style.cssText='flex:1;min-width:135px;padding:10px;border-radius:10px;';
   monthSelect.setAttribute('aria-label','Дүгнэлт гаргах он, сар');
-  monthSelect.onchange=function(){if(!monthSelect.value)return;cur.reportMonth=monthSelect.value;cur.month=String(parseInt(monthSelect.value.slice(5),10));ktReportMonthPanel();var out=$('reportOutput');if(out)out.innerHTML='';};
+  monthSelect.onchange=function(){ktReportChooseMonth(monthSelect.value);};
   monthWrap.appendChild(monthSelect);w.appendChild(monthWrap);
+  var monthQuick=document.createElement('div');monthQuick.style.cssText='display:flex;gap:6px;margin-top:8px;';monthQuick.innerHTML='<button class="ks-btn ks-btn--secondary ks-btn--sm" style="flex:1;" onclick="ktReportChooseMonth(ktPreviousCalendarMonth())">Өнгөрсөн сар</button><button class="ks-btn ks-btn--secondary ks-btn--sm" style="flex:1;" onclick="ktReportChooseMonth(getLocalDateKey().slice(0,7))">Энэ сар</button>';w.appendChild(monthQuick);
   var conclusionWrap=document.createElement('div');conclusionWrap.id='ktReportMonthPanel';w.appendChild(conclusionWrap);
   ktReportMonthPanel();
   var monthBtn=document.createElement('button');monthBtn.className='act-btn';monthBtn.style.cssText='width:100%;margin-top:8px;background:#fff;color:#0f766e;border:1px solid #99f6e4;font-weight:700;';monthBtn.textContent='📄 Сарын тайлан';monthBtn.onclick=function(){showReport('month');};w.appendChild(monthBtn);
@@ -16111,11 +16166,11 @@ function openDocForm(){
   var box=$('docFormBox');if(!box)return;
   if(box.innerHTML){box.innerHTML='';return;}
   var dirOpts=SECTIONS.map(function(s){return '<option value="'+s.cls+'">'+s.icon+' '+s.label+'</option>';}).join('');
-  var today=getLocalDateKey();
+  var today=ktDateForMonth(ktDailyMonth());
   box.innerHTML='<div class="daily-card" style="margin-bottom:12px;border:2px solid #0d9488;">'+
     '<div class="f-group"><label class="f-label">Чиглэл</label><select class="f-input" id="dfDir" onchange="fillDocOutcomes()">'+dirOpts+'</select></div>'+
     '<div class="f-group"><label class="f-label">Суралцахуйн үр дүн</label><select class="f-input" id="dfOutcome"></select></div>'+
-    '<div class="f-group"><label class="f-label">Огноо</label><input class="f-input" type="date" id="dfDate" value="'+today+'"></div>'+
+    '<div class="f-group"><label class="f-label">Огноо</label><input class="f-input" type="date" id="dfDate" max="'+getLocalDateKey()+'" required value="'+today+'"></div>'+
     '<div class="f-group"><label class="f-label">Ажиглалт</label><textarea class="f-input" id="dfText" rows="3" placeholder="Хүүхэд юу хийсэн, хэрхэн ажигласан бэ?"></textarea></div>'+
     '<div class="f-group"><label class="f-label">Нотолгоо (зураг)</label><input class="f-input" type="file" id="dfPhoto" accept="image/*"></div>'+
     '<div id="dfMsg" style="font-size:12px;color:#9ca3af;margin-bottom:8px;"></div>'+
@@ -16132,7 +16187,7 @@ async function saveDoc(){
   var lvl=a79Level(cur.age);var dir=$('dfDir').value;
   var list=((SUD[dir]||{})[lvl])||[];
   var oi=parseInt($('dfOutcome').value,10);var oc=list[oi]||{};
-  var date=$('dfDate').value;var text=$('dfText').value.trim();
+  var date=$('dfDate').value;var text=$('dfText').value.trim();if(!ktHistoricalDate(date)){ktRecordDateError();return;}
   var file=$('dfPhoto').files[0];var id='d'+Date.now();
   $('dfMsg').textContent='Хадгалж байна...';
   var photoPath='';
@@ -16142,8 +16197,8 @@ async function saveDoc(){
   }
   if(!DB.docs)DB.docs={};
   if(!DB.docs[cur.childId])DB.docs[cur.childId]=[];
-  DB.docs[cur.childId].push({id:id,dir:dir,level:lvl,code:oc.code||'',outcome:oc.text||'',date:date,text:text,photo:photoPath});
-  saveDB();renderDocsTab();
+  DB.docs[cur.childId].push({id:id,dir:dir,level:lvl,code:oc.code||'',outcome:oc.text||'',date:date,text:text,photo:photoPath,createdAt:new Date().toISOString()});
+  saveDB();ktFlushLocalSave();renderDocsTab();
 }
 function deleteDoc(id){
   if(!DB.docs||!DB.docs[cur.childId])return;
