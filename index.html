@@ -1544,7 +1544,7 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
 
     <div style="background:#f0fdf4;border:1px solid #bbf7d0;border-radius:12px;padding:16px;margin-bottom:12px;font-size:13px;color:#166534;line-height:1.7;">
       <div style="font-weight:700;margin-bottom:10px;">💳 Багц сонгох</div>
-      <div class="kt-promo-banner" hidden style="background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.5;text-align:center;"><div style="font-weight:800;font-size:14px;">🎄 Шинэ жилийн урамшуулал</div><div>Жилийн багц <s style="opacity:.75">99,900₮</s> → <b style="font-size:16px;color:#fde047">69,000₮</b></div><div style="font-size:11.5px;opacity:.9">1-р сарын 1-ний 23:59 хүртэл</div></div>
+      <div class="kt-promo-banner" hidden style="background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.5;text-align:center;"><div style="font-weight:800;font-size:14px;">🎄 Шинэ жилийн урамшуулал</div><div>1 жилийн бүрэн эрх <s class="kt-promo-regular" style="opacity:.75">99,900₮</s> → <b class="kt-promo-price" style="font-size:16px;color:#fde047">50,000₮</b></div><div class="kt-promo-deadline" style="font-size:11.5px;opacity:.9">12-р сарын 31-ний 23:59 хүртэл (УБ цаг)</div></div>
       <div style="padding-bottom:8px;border-bottom:1px solid #bbf7d0;margin-bottom:8px;">
         <div style="font-weight:700;">👩‍🏫 Багш (1 хэрэглэгч)</div>
         <div>· Сар бүр: <b>9,900₮</b></div>
@@ -2301,7 +2301,7 @@ body.kt-scrolling .ks-skeleton,body.kt-scrolling .hm-sk,body.kt-scrolling .pv-sk
     <div class="modal-handle"></div>
     <div class="modal-title">💳 Бүрэн эрх авах</div>
     <div class="modal-sub">Сарын 9,900₮ эсвэл жилийн <span class="kt-yr">99,900₮</span></div>
-    <div class="kt-promo-banner" hidden style="background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.5;text-align:center;"><div style="font-weight:800;font-size:14px;">🎄 Шинэ жилийн урамшуулал</div><div>Жилийн багц <s style="opacity:.75">99,900₮</s> → <b style="font-size:16px;color:#fde047">69,000₮</b></div><div style="font-size:11.5px;opacity:.9">1-р сарын 1-ний 23:59 хүртэл</div></div>
+    <div class="kt-promo-banner" hidden style="background:linear-gradient(135deg,#0f766e,#0d9488);color:#fff;border-radius:14px;padding:12px 14px;margin-bottom:12px;font-size:13px;line-height:1.5;text-align:center;"><div style="font-weight:800;font-size:14px;">🎄 Шинэ жилийн урамшуулал</div><div>1 жилийн бүрэн эрх <s class="kt-promo-regular" style="opacity:.75">99,900₮</s> → <b class="kt-promo-price" style="font-size:16px;color:#fde047">50,000₮</b></div><div class="kt-promo-deadline" style="font-size:11.5px;opacity:.9">12-р сарын 31-ний 23:59 хүртэл (УБ цаг)</div></div>
 
     <div style="background:#f8f7f4;border-radius:14px;padding:16px;margin-bottom:16px;font-size:13px;line-height:1.8;">
       <div style="font-weight:700;margin-bottom:8px;">✅ Бүрэн эрхэд орох зүйлс:</div>
@@ -16902,9 +16902,9 @@ async function ktOpenSurveyInbox(page){
 }
 
 
-/* ===== Шинэ жилийн урамшуулал: жилийн багц 69,000₮ (2027-01-01 23:59 Улаанбаатар хүртэл) =====
+/* ===== Шинэ жилийн урамшуулал: 1 жилийн бүрэн эрх 50,000₮ (2026-12-31-ний өдрийг дуустал, Улаанбаатар) =====
    Хугацаа дуусахад апп өөрөө 99,900₮ руу буцна. Үнэ/хугацааг зөвхөн энд өөрчилнө. */
-var KT_PROMO={yearPrice:'69,000₮',yearRegular:'99,900₮',endsAt:'2027-01-02T00:00:00+08:00',badge:'🎄 ШИНЭ ЖИЛ',note:'(урамшуулал · 1/1 хүртэл)'};
+var KT_PROMO={yearPrice:'50,000₮',yearRegular:'99,900₮',endsAt:'2027-01-01T00:00:00+08:00',deadline:'12-р сарын 31-ний 23:59 хүртэл (УБ цаг)',badge:'🎄 ШИНЭ ЖИЛ',note:'(12/31 хүртэл · 49,900₮ хямд)'};
 function ktPromoActive(){try{return Date.now()<new Date(KT_PROMO.endsAt).getTime();}catch(e){return false;}}
 function ktApplyPromo(){
   var on=ktPromoActive();
@@ -16913,12 +16913,21 @@ function ktApplyPromo(){
   });
   document.querySelectorAll('.kt-yr-badge').forEach(function(el){el.textContent=on?KT_PROMO.badge:'2 САР ҮНЭГҮЙ';});
   document.querySelectorAll('.kt-yr-note').forEach(function(el){el.textContent=on?KT_PROMO.note:'(2 сар хямд)';});
+  document.querySelectorAll('.kt-promo-regular').forEach(function(el){el.textContent=KT_PROMO.yearRegular;});
+  document.querySelectorAll('.kt-promo-price').forEach(function(el){el.textContent=KT_PROMO.yearPrice;});
+  document.querySelectorAll('.kt-promo-deadline').forEach(function(el){el.textContent=KT_PROMO.deadline;});
   document.querySelectorAll('.kt-promo-banner').forEach(function(el){el.hidden=!on;});
 }
 (function(){
   var _om=openModal;openModal=function(id){if(id==='modal-payment'){try{ktApplyPromo();}catch(e){}}return _om.apply(this,arguments);};
   var _ss=showScreen;showScreen=function(id){if(id==='code'){try{ktApplyPromo();}catch(e){}}return _ss.apply(this,arguments);};
   try{ktApplyPromo();}catch(e){}
+  function schedulePromoExpiry(){
+    var remaining=new Date(KT_PROMO.endsAt).getTime()-Date.now();
+    if(remaining>0)setTimeout(function(){ktApplyPromo();schedulePromoExpiry();},Math.min(remaining,2147483647));
+  }
+  schedulePromoExpiry();
+  document.addEventListener('visibilitychange',function(){if(!document.hidden)ktApplyPromo();});
 })();
 
 
